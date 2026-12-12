@@ -1,0 +1,290 @@
+                                         Eighth-Grade Pupils in the Netherlands
+
+                                          dummy of      language                           family
+                                class    multi-grade      test      verbal    class    socio-economic
+                  Obs    id      ID         class         score       IQ       size        status
+
+                    1    815    10180         0            44        12.0       25           23
+                    2    816    10180         0            46        11.0       25           33
+                    3    817    10180         0            53        12.0       25           30
+                    4    818    10180         0            30        10.5       25           20
+                    5    819    10180         0            27        11.5       25           10
+                    6    820    10180         0            40        13.0       25           23
+                    7    821    10180         0            45         9.0       25           23
+                    8    822    10180         0            37         9.0       25           13
+                    9    823    10180         0            50        12.0       25           33
+                   10    824    10180         0            46        10.0       25           30
+
+                                         Eighth-Grade Pupils in the Netherlands
+
+                                                   The FREQ Procedure
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+class ID                      7
+
+
+                                                        class ID
+
+                                                                 Cumulative    Cumulative
+                               class    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               10180          23       26.14            23        26.14
+                               10380           4        4.55            27        30.68
+                               10680          10       11.36            37        42.05
+                               10780          17       19.32            54        61.36
+                               1082            5        5.68            59        67.05
+                               10880           9       10.23            68        77.27
+                               10980          20       22.73            88       100.00
+                                         Eighth-Grade Pupils in the Netherlands
+                                                  Descriptive indices
+
+                                                  The MEANS Procedure
+
+     Variable    Label                            N            Mean         Std Dev         Minimum         Maximum
+     --------------------------------------------------------------------------------------------------------------
+     lang        language test score             88      36.6704545      10.6767785      14.0000000      55.0000000
+     IQ          verbal IQ                       88      11.1761364       2.6041962       4.0000000      17.0000000
+     GS          class size                      88      26.9090909       5.4406650      15.0000000      33.0000000
+     SES         family socio-economic status    88      25.9090909      11.7352366      10.0000000      50.0000000
+     --------------------------------------------------------------------------------------------------------------
+
+                                         Eighth-Grade Pupils in the Netherlands
+                                                  Descriptive indices
+
+                                                  The MEANS Procedure
+
+               N
+   class ID  Obs  Variable  Label                          N          Mean       Std Dev       Minimum       Maximum
+   -----------------------------------------------------------------------------------------------------------------
+   10180      23  lang      language test score           23    42.1739130     8.3265849    27.0000000    55.0000000
+                  IQ        verbal IQ                     23    10.8043478     2.5572496     5.5000000    16.0000000
+                  GS        class size                    23    25.0000000     0.0000000    25.0000000    25.0000000
+                  SES       family socio-economic status  23    26.7391304     6.9427358    10.0000000    35.0000000
+
+   10380       4  lang      language test score            4    20.0000000     6.6332496    15.0000000    29.0000000
+                  IQ        verbal IQ                      4     6.7500000     2.5000000     4.0000000    10.0000000
+                  GS        class size                     4    29.0000000     0.0000000    29.0000000    29.0000000
+                  SES       family socio-economic status   4    13.7500000     4.7871355    10.0000000    20.0000000
+
+   10680      10  lang      language test score           10    35.9000000    10.9893888    25.0000000    52.0000000
+                  IQ        verbal IQ                     10    10.7500000     2.3717082     6.0000000    14.0000000
+                  GS        class size                    10    23.0000000     0.0000000    23.0000000    23.0000000
+                  SES       family socio-economic status  10    27.8000000    11.9331471    10.0000000    47.0000000
+
+   10780      17  lang      language test score           17    38.5882353    10.8861083    19.0000000    53.0000000
+                  IQ        verbal IQ                     17    13.1470588     1.8436098    11.0000000    17.0000000
+                  GS        class size                    17    31.0000000     0.0000000    31.0000000    31.0000000
+                  SES       family socio-economic status  17    38.9411765    10.3348354    20.0000000    50.0000000
+
+   1082        5  lang      language test score            5    30.4000000    10.1636608    14.0000000    39.0000000
+                  IQ        verbal IQ                      5    10.5000000     1.6201852     8.0000000    12.5000000
+                  GS        class size                     5    25.0000000     0.0000000    25.0000000    25.0000000
+                  SES       family socio-economic status   5    19.6000000     8.5615419    10.0000000    33.0000000
+
+   10880       9  lang      language test score            9    38.5555556    14.0722343    14.0000000    53.0000000
+                  IQ        verbal IQ                      9    12.0000000     1.4142136    10.0000000    14.0000000
+                  GS        class size                     9    15.0000000     0.0000000    15.0000000    15.0000000
+                  SES       family socio-economic status   9    30.7777778     9.2975505    18.0000000    47.0000000
+
+   10980      20  lang      language test score           20    33.1500000     6.9832506    17.0000000    43.0000000
+                  IQ        verbal IQ                     20    10.8250000     2.6718562     5.5000000    15.5000000
+                  GS        class size                    20    33.0000000     0.0000000    33.0000000    33.0000000
+                  SES       family socio-economic status  20    14.7500000     4.8327283    10.0000000    23.0000000
+   -----------------------------------------------------------------------------------------------------------------
+
+                                         Eighth-Grade Pupils in the Netherlands
+                                                   Correlation matrix
+
+                                                   The CORR Procedure
+
+                                     4  Variables:  lang     IQ       GS       SES
+
+
+                                                   Simple Statistics
+
+      Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+      lang            88    36.67045    10.67678        3227    14.00000    55.00000  language test score
+      IQ              88    11.17614     2.60420   983.50000     4.00000    17.00000  verbal IQ
+      GS              88    26.90909     5.44067        2368    15.00000    33.00000  class size
+      SES             88    25.90909    11.73524        2280    10.00000    50.00000  family socio-economic status
+
+
+                                        Pearson Correlation Coefficients, N = 88
+                                              Prob > |r| under H0: Rho=0
+
+                                                        lang            IQ            GS           SES
+
+                  lang                               1.00000       0.56020      -0.15605       0.43313
+                  language test score                               <.0001        0.1465        <.0001
+
+                  IQ                                 0.56020       1.00000       0.00682       0.43813
+                  verbal IQ                           <.0001                      0.9497        <.0001
+
+                  GS                                -0.15605       0.00682       1.00000      -0.20284
+                  class size                          0.1465        0.9497                      0.0580
+
+                  SES                                0.43313       0.43813      -0.20284       1.00000
+                  family socio-economic status        <.0001        <.0001        0.0580
+                                         Eighth-Grade Pupils in the Netherlands
+                                     Box plots of lang distribution within classes
+
+                                                 The BOXPLOT Procedure
+
+Skeletal Plots for language test score
+
+class ID              N          Min           Q1       Median           Q3          Max         Mean      Std Dev
+------------------------------------------------------------------------------------------------------------
+10180                23        27.00        35.00        44.00        50.00        55.00        42.17         8.33
+10380                 4        15.00        15.00        18.00        25.00        29.00        20.00         6.63
+10680                10        25.00        27.00        31.50        49.00        52.00        35.90        10.99
+10780                17        19.00        30.00        41.00        48.00        53.00        38.59        10.89
+1082                  5        14.00        28.00        33.00        38.00        39.00        30.40        10.16
+10880                 9        14.00        37.00        41.00        49.00        53.00        38.56        14.07
+10980                20        17.00        27.50        33.00        38.50        43.00        33.15         6.98
+------------------------------------------------------------------------------------------------------------
+                                               1-way fixed-effects ANOVA
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.NLSCHOOLS
+                                     Dependent Variable         language test score
+                                     Covariance Structure                  Diagonal
+                                     Estimation Method                         REML
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method             Residual
+
+                                                Class Level Information                   
+
+                              Class       Levels  Values                                  
+                              --------  --------  ----------------------------------------
+                              class ID         7  1082 10180 10380 10680 10780 10880 10980
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                  8
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          88
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            88
+                                       Number of Observations Used            88
+                                       Number of Observations Not Used         0
+
+                                             Covariance Parameter Estimates
+
+                                             Cov Parm  Estimate
+                                             --------  --------
+                                             Residual   93.3863
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        613.8
+                                           AIC (Smaller is Better)      615.8
+                                           AICC (Smaller is Better)     615.9
+                                           BIC (Smaller is Better)      618.2
+
+                                              Solution for Fixed Effects                                        
+
+       Effect     class     Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+       ---------  --------  --------  --------------  --------  --------  --------  --------  --------  --------
+       Intercept             33.1500          2.1609        81     15.34    <.0001      0.05   28.8506   37.4494
+       class      10180       9.0239          2.9546        81      3.05    0.0031      0.05    3.1452   14.9026
+       class      10380     -13.1500          5.2930        81     -2.48    0.0150      0.05  -23.6814   -2.6186
+       class      10680       2.7500          3.7427        81      0.73    0.4646      0.05   -4.6968   10.1968
+       class      10780       5.4382          3.1879        81      1.71    0.0919      0.05   -0.9047   11.7811
+       class      1082       -2.7500          4.8318        81     -0.57    0.5708      0.05  -12.3638    6.8638
+       class      10880       5.4056          3.8789        81      1.39    0.1673      0.05   -2.3122   13.1233
+       class      10980            0               .         .         .         .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects                      
+
+                        Effect      Num DF    Den DF  Chi-Square   F Value  Pr > ChiSq    Pr > F
+                        --------  --------  --------  ----------  --------  ----------  --------
+                        class            6        81       25.20      4.20      0.0003    0.0010
+                                                      Empty model
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                        WORK.NLSCHOOLS
+                                     Dependent Variable         language test score
+                                     Covariance Structure              Unstructured
+                                     Subject Effect                        class ID
+                                     Estimation Method                         REML
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                   
+
+                              Class       Levels  Values                                  
+                              --------  --------  ----------------------------------------
+                              class ID         7  1082 10180 10380 10680 10780 10880 10980
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     1
+                                           Columns in Z per Subject         1
+                                           Subjects                         7
+                                           Max Obs per Subject             23
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            88
+                                       Number of Observations Used            88
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                                
+
+             Cov Parm  Subject   Estimate  Standard Error   Z Value    Pr > Z     Alpha     Lower     Upper
+             --------  --------  --------  --------------  --------  --------  --------  --------  --------
+             UN(1,1)   class      31.0708         26.8126      1.16    0.1233    0.0500    9.5333    550.93
+             Residual             94.2895         14.9582      6.30    <.0001    0.0500   70.6796    132.14
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        655.9
+                                           AIC (Smaller is Better)      659.9
+                                           AICC (Smaller is Better)     660.1
+                                           BIC (Smaller is Better)      659.8
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   1        7.50      0.0062
+
+                                              Solution for Fixed Effects                                   
+
+            Effect     Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ---------  --------  --------------  --------  --------  --------  --------  --------  --------
+            Intercept   34.9498          2.4198         6     14.44    <.0001      0.05   29.0287   40.8710
+
+                                              Solution for Random Effects                                      
+
+        Effect     class     Estimate  Std Err Pred        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+        ---------  --------  --------  ------------  --------  --------  --------  --------  --------  --------
+        Intercept  10180       6.3820        2.8621        81      2.23    0.0285      0.05    0.6873   12.0768
+        Intercept  10380      -8.5007        3.9111        81     -2.17    0.0327      0.05  -16.2826   -0.7188
+        Intercept  10680       0.7290        3.2681        81      0.22    0.8241      0.05   -5.7735    7.2314
+        Intercept  10780       3.0873        2.9870        81      1.03    0.3044      0.05   -2.8560    9.0305
+        Intercept  1082       -2.8314        3.7421        81     -0.76    0.4515      0.05  -10.2769    4.6141
+        Intercept  10880       2.6965        3.3331        81      0.81    0.4209      0.05   -3.9354    9.3284
+        Intercept  10980      -1.5627        2.9168        81     -0.54    0.5936      0.05   -7.3662    4.2408

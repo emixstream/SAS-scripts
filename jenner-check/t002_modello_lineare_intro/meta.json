@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_modello_lineare_intro",
+  "source_file": "sas/Modello Lineare/SAS/01_Codice/01_Modello Lineare - Introduzione.sas",
+  "source_blob_sha": "09ad7b676b51d90b5b703bb7fbde36e1edf5c066",
+  "source_commit": "ca2aaeccc67f36249d3b2159f93d48485ad2f85b",
+  "notes": "Whole script. The companies dataset (64 rows of 02_Dataset/companies.sas7bdat) is written out as a DATA step in autoexec.sas; the LIBNAME line to a local path is commented out; text converted from latin1 to UTF-8."
+}

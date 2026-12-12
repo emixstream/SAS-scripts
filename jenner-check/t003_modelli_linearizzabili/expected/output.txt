@@ -1,0 +1,648 @@
+                                      Companies: Matrice dei grafici a dispersione
+
+                                                   The CORR Procedure
+
+                           6  Variables:  mark_val assets   sales    profits  cash     employ
+
+
+                                                   Simple Statistics
+
+                    Variable         N        Mean     Std Dev         Sum     Minimum      Maximum
+
+                    mark_val        64  1036.70313   835.98704       66349    53.00000   3940.00000
+                    assets          64  2997.43750  2785.28510      191836   223.00000  12505.00000
+                    sales           64  2006.53125  1703.52165      128418   176.00000   6615.00000
+                    profits         64    86.00625   101.86581        5504  -208.40000    345.80000
+                    cash            64   169.96250   158.42521       10878  -108.10000    682.50000
+                    employ          64    18.85938    23.33634        1207     0.60000    118.10000
+
+
+                                        Pearson Correlation Coefficients, N = 64
+                                              Prob > |r| under H0: Rho=0
+
+                            mark_val        assets         sales       profits          cash        employ
+
+              mark_val       1.00000       0.24415       0.59742       0.69863       0.83544       0.58732
+                                            0.0519        <.0001        <.0001        <.0001        <.0001
+
+              assets         0.24415       1.00000       0.17727       0.28308       0.30369       0.11052
+                              0.0519                      0.1611        0.0234        0.0147        0.3846
+
+              sales          0.59742       0.17727       1.00000       0.31725       0.56305       0.86345
+                              <.0001        0.1611                      0.0106        <.0001        <.0001
+
+              profits        0.69863       0.28308       0.31725       1.00000       0.85560       0.32526
+                              <.0001        0.0234        0.0106                      <.0001        0.0087
+
+              cash           0.83544       0.30369       0.56305       0.85560       1.00000       0.49201
+                              <.0001        0.0147        <.0001        <.0001                      <.0001
+
+              employ         0.58732       0.11052       0.86345       0.32526       0.49201       1.00000
+                              <.0001        0.3846        <.0001        0.0087        <.0001
+                                Companies: quattro modelli lineari semplici di interesse
+
+                                                   The REG Procedure
+
+                                                 Descriptive Statistics                              
+
+                   Variable           Sum        Mean    Uncorrected SS       Variance  Std Deviation
+                   --------  ------------  ----------  ----------------  -------------  -------------
+                   profits     5504.40000    86.00625     1127141.32000    10376.64313      101.86581
+                   mark_val   66349.00000  1036.70313   112813299.00000   698874.33904      835.98704
+                   sales     128418.00000  2006.53125   440499848.00000  2901985.99901     1703.52165
+                   employ      1207.00000    18.85938       57072.10000      544.58467       23.33634
+                   assets    191836.00000  2997.43750  1063758644.00000  7757813.07540     2785.28510
+
+                                                   Correlation Matrix                    
+
+                               Variable   profits  mark_val     sales    employ    assets
+                               --------  --------  --------  --------  --------  --------
+                               profits    1.00000   0.69863   0.31725   0.32526   0.28308
+                               mark_val   0.69863   1.00000   0.59742   0.58732   0.24415
+                               sales      0.31725   0.59742   1.00000   0.86345   0.17727
+                               employ     0.32526   0.58732   0.86345   1.00000   0.11052
+                               assets     0.28308   0.24415   0.17727   0.11052   1.00000
+
+                                                   The REG Procedure
+                                                  Model: mod1_profits                                                   
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  21490181  21490181     59.12    <.0001
+                           Error                  62  22538903    363531                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           602.93506    R-Square            0.4881
+                               Dependent Mean    1036.70313    Adj R-Sq            0.4798
+                               Coeff Var           58.15889
+
+                                                  Parameter Estimates                                
+
+                                                                                95% Confidence Limits
+                                       Parameter  Standard                                           
+                  Variable         DF   Estimate     Error   t Value  Pr > |t|       Lower      Upper
+                  ---------  --------  ---------  --------  --------  --------  ----------  ---------
+                  Intercept         1  543.58459  98.96258      5.49    <.0001   345.76120  741.40797
+                  profits           1    5.73352   0.74571      7.69    <.0001     4.24286    7.22418
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2        7.65      0.0218
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.818
+                                          Pr < DW                      0.2393
+                                          Pr > DW                      0.7607
+                                          Number of Observations           64
+                                          1st Order Autocorrelation     0.078
+
+                                                   The REG Procedure
+                                                   Model: mod2_sales                                                    
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  15714548  15714548     34.41    <.0001
+                           Error                  62  28314535    456686                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           675.78551    R-Square            0.3569
+                               Dependent Mean    1036.70313    Adj R-Sq            0.3465
+                               Coeff Var           65.18602
+
+                                                  Parameter Estimates                                 
+
+                                                                                 95% Confidence Limits
+                                       Parameter   Standard                                           
+                  Variable         DF   Estimate      Error   t Value  Pr > |t|       Lower      Upper
+                  ---------  --------  ---------  ---------  --------  --------  ----------  ---------
+                  Intercept         1  448.43008  131.12148      3.42    0.0011   186.32198  710.53818
+                  sales             1    0.29318    0.04998      5.87    <.0001     0.19327    0.39309
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2       15.20      0.0005
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.850
+                                          Pr < DW                      0.2576
+                                          Pr > DW                      0.7424
+                                          Number of Observations           64
+                                          1st Order Autocorrelation     0.046
+
+                                                   The REG Procedure
+                                                   Model: mod3_employ                                                   
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  15187858  15187858     32.65    <.0001
+                           Error                  62  28841225    465181                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           682.04182    R-Square            0.3450
+                               Dependent Mean    1036.70313    Adj R-Sq            0.3344
+                               Coeff Var           65.78950
+
+                                                  Parameter Estimates                                 
+
+                                                                                 95% Confidence Limits
+                                       Parameter   Standard                                           
+                  Variable         DF   Estimate      Error   t Value  Pr > |t|       Lower      Upper
+                  ---------  --------  ---------  ---------  --------  --------  ----------  ---------
+                  Intercept         1  639.90229  109.95879      5.82    <.0001   420.09779  859.70678
+                  employ            1   21.03998    3.68221      5.71    <.0001    13.67935   28.40060
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2       17.49      0.0002
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.802
+                                          Pr < DW                      0.2010
+                                          Pr > DW                      0.7990
+                                          Number of Observations           64
+                                          1st Order Autocorrelation     0.053
+
+                                                   The REG Procedure
+                                                   Model: mod4_assets                                                   
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   2624580   2624580      3.93    0.0519
+                           Error                  62  41404504    667815                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           817.19923    R-Square            0.0596
+                               Dependent Mean    1036.70313    Adj R-Sq            0.0444
+                               Coeff Var           78.82674
+
+                                                  Parameter Estimates                                  
+
+                                                                                 95% Confidence Limits
+                                      Parameter   Standard                                             
+                 Variable         DF   Estimate      Error   t Value  Pr > |t|        Lower       Upper
+                 ---------  --------  ---------  ---------  --------  --------  -----------  ----------
+                 Intercept         1  817.04864  150.70220      5.42    <.0001    515.79924  1118.29804
+                 assets            1    0.07328    0.03696      1.98    0.0519  -0.00061077     0.14717
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2       11.95      0.0025
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.636
+                                          Pr < DW                      0.0635
+                                          Pr > DW                      0.9365
+                                          Number of Observations           64
+                                          1st Order Autocorrelation     0.158
+
+                            mark_val vs. profits: Polinomi di regressione fino al 5° grado
+
+                                                   The REG Procedure
+                                                     Model: Linear                                                      
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  21490181  21490181     59.12    <.0001
+                           Error                  62  22538903    363531                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           602.93506    R-Square            0.4881
+                               Dependent Mean    1036.70313    Adj R-Sq            0.4798
+                               Coeff Var           58.15889
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1  543.58459  98.96258      5.49    <.0001
+                              profits           1    5.73352   0.74571      7.69    <.0001
+
+                                                   The REG Procedure
+                                                    Model: Quadratic                                                    
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2  27403338  13701669     50.27    <.0001
+                           Error                  61  16625746    272553                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           522.06629    R-Square            0.6224
+                               Dependent Mean    1036.70313    Adj R-Sq            0.6100
+                               Coeff Var           50.35832
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1  537.04794  85.70070      6.27    <.0001
+                              profits           1    2.45125   0.95577      2.56    0.0128
+                              profits2          1    0.01640   0.00352      4.66    <.0001
+
+                                                   The REG Procedure
+                                                      Model: Cubic                                                      
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   3  27476331   9158777     33.20    <.0001
+                           Error                  60  16552752    275879                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           525.24204    R-Square            0.6240
+                               Dependent Mean    1036.70313    Adj R-Sq            0.6053
+                               Coeff Var           50.66465
+
+                                                  Parameter Estimates                       
+
+                                                   Parameter    Standard                    
+                            Variable         DF     Estimate       Error   t Value  Pr > |t|
+                            ---------  --------  -----------  ----------  --------  --------
+                            Intercept         1    498.11738   114.72750      4.34    <.0001
+                            profits           1      2.90197     1.30094      2.23    0.0295
+                            profits2          1      0.01913     0.00638      3.00    0.0039
+                            profits3          1  -0.00001345  0.00002616     -0.51    0.6089
+
+                                                   The REG Procedure
+                                                     Model: Quartic                                                     
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4  28417537   7104384     26.85    <.0001
+                           Error                  59  15611546    264602                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           514.39525    R-Square            0.6454
+                               Dependent Mean    1036.70313    Adj R-Sq            0.6214
+                               Coeff Var           49.61838
+
+                                                  Parameter Estimates                       
+
+                                                  Parameter     Standard                    
+                           Variable         DF     Estimate        Error   t Value  Pr > |t|
+                           ---------  --------  -----------  -----------  --------  --------
+                           Intercept         1    611.44611    127.41688      4.80    <.0001
+                           profits           1     -0.88641      2.37865     -0.37    0.7107
+                           profits2          1      0.03030      0.00861      3.52    0.0008
+                           profits3          1   0.00010218   0.00006645      1.54    0.1295
+                           profits4          1  -3.72453E-7  1.974811E-7     -1.89    0.0642
+
+                                                   The REG Procedure
+                                                     Model: Quintic                                                     
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   5  28495381   5699076     21.28    <.0001
+                           Error                  58  15533702    267822                    
+                           Corrected Total        63  44029083                              
+
+                               Root MSE           517.51566    R-Square            0.6472
+                               Dependent Mean    1036.70313    Adj R-Sq            0.6168
+                               Coeff Var           49.91937
+
+                                                  Parameter Estimates                       
+
+                                                  Parameter     Standard                    
+                           Variable         DF     Estimate        Error   t Value  Pr > |t|
+                           ---------  --------  -----------  -----------  --------  --------
+                           Intercept         1    633.60709    134.61906      4.71    <.0001
+                           profits           1     -0.63156      2.43933     -0.26    0.7966
+                           profits2          1      0.01911      0.02250      0.85    0.3992
+                           profits3          1   0.00012272   0.00007694      1.59    0.1162
+                           profits4          1  -1.02895E-7  5.380204E-7     -0.19    0.8490
+                           profits5          1  -7.2774E-10  1.349855E-9     -0.54    0.5919
+
+                                       mark_val vs. profits: Modello lineare-log
+
+                                                   The REG Procedure
+                                                     Model: Linear                                                      
+                                              Dependent Variable: mark_val                                              
+
+                                  Number of Observations Read                       64
+                                  Number of Observations Used                       59
+                                  Number of Observations with Missing Values         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  26660401  26660401    100.71    <.0001
+                           Error                  57  15089704    264732                    
+                           Corrected Total        58  41750105                              
+
+                               Root MSE           514.52079    R-Square            0.6386
+                               Dependent Mean    1071.33898    Adj R-Sq            0.6322
+                               Coeff Var           48.02596
+
+                                                  Parameter Estimates                                 
+
+                                                                                 95% Confidence Limits
+                                       Parameter   Standard                                           
+                  Variable         DF   Estimate      Error   t Value  Pr > |t|      Lower       Upper
+                  ---------  --------  ---------  ---------  --------  --------  ---------  ----------
+                  Intercept         1  263.03699  104.75979      2.51    0.0149   53.25914   472.81485
+                  profits           1    7.90850    0.78807     10.04    <.0001    6.33042     9.48658
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2        1.07      0.5855
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.504
+                                          Pr < DW                      0.0262
+                                          Pr > DW                      0.9738
+                                          Number of Observations           59
+                                          1st Order Autocorrelation     0.230
+
+                                                   The REG Procedure
+                                                    Model: LinearLog                                                    
+                                              Dependent Variable: mark_val                                              
+
+                                  Number of Observations Read                       64
+                                  Number of Observations Used                       59
+                                  Number of Observations with Missing Values         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  21436511  21436511     60.15    <.0001
+                           Error                  57  20313594    356379                    
+                           Corrected Total        58  41750105                              
+
+                               Root MSE           596.97475    R-Square            0.5134
+                               Dependent Mean    1071.33898    Adj R-Sq            0.5049
+                               Coeff Var           55.72230
+
+                                                  Parameter Estimates                                          
+
+                                                                                        95% Confidence Limits
+                                             Parameter   Standard                                              
+        Variable   Label               DF     Estimate      Error   t Value  Pr > |t|        Lower        Upper
+        ---------  ------------  --------  -----------  ---------  --------  --------  -----------  -----------
+        Intercept  Intercept            1  -2166.56529  424.65949     -5.10    <.0001  -3016.93124  -1316.19933
+        lnprof     ln(profitto)         1    751.04017   96.83717      7.76    <.0001    557.12709    944.95326
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2        1.81      0.4045
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.539
+                                          Pr < DW                      0.0351
+                                          Pr > DW                      0.9649
+                                          Number of Observations           59
+                                          1st Order Autocorrelation     0.221
+
+                                       mark_val vs. profits: Modello lineare-log
+
+                                                                     mark_                yhat_
+                        company                profits     lnprof     val      lnmark    linlog1
+
+                        Apple Computer           72.0     4.27667     1370    7.22257    1045.38
+                        Continental Telecom     239.9     5.48022     1892    7.54539    1949.30
+                        Eg&G                     55.7     4.01998     1045    6.95177     852.60
+                        NCR                     315.2     5.75321     3940    8.27894    2154.32
+                        Telex                    67.1     4.20618      866    6.76388     992.45
+
+                                       mark_val vs. profits: Modello lineare-log
+                                            Compagnie con profitti negativi
+
+                                                                                      ln(valore
+                                                                             mark_        di
+                        company                   profits    ln(profitto)     val      mercato)
+
+                        Columbia Gas System         -93.8          .          1601     7.37838
+                        IU International           -173.5          .           393     5.97381
+                        TWA                        -208.4          .           663     6.49677
+                        CBI Industries              -47.0          .           430     6.06379
+                        United Financial Group       -3.1          .            53     3.97029
+
+                                       mark_val vs. profits: Modello lineare-log
+
+                                                   The REG Procedure
+                                                    Model: Quadratic                                                    
+                                              Dependent Variable: mark_val                                              
+
+                                         Number of Observations Read        59
+                                         Number of Observations Used        59
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2  26911067  13455534     50.78    <.0001
+                           Error                  56  14839038    264983                    
+                           Corrected Total        58  41750105                              
+
+                               Root MSE           514.76482    R-Square            0.6446
+                               Dependent Mean    1071.33898    Adj R-Sq            0.6319
+                               Coeff Var           48.04873
+
+                                                  Parameter Estimates                                 
+
+                                                                                 95% Confidence Limits
+                                       Parameter   Standard                                           
+                  Variable         DF   Estimate      Error   t Value  Pr > |t|      Lower       Upper
+                  ---------  --------  ---------  ---------  --------  --------  ---------  ----------
+                  Intercept         1  399.07450  174.78044      2.28    0.0262   48.94721   749.20178
+                  profits           1    5.01351    3.07917      1.63    0.1091   -1.15480    11.18182
+                  profits2          1    0.00905    0.00930      0.97    0.3349   -0.00959     0.02768
+
+                                       mark_val vs. profits: Modello log-lineare
+
+                                                   The REG Procedure
+                                                    Model: LogLinear                                                    
+                                    Dependent Variable: lnmark ln(valore di mercato)                                    
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  17.07095  17.07095     33.21    <.0001
+                           Error                  62  31.87006   0.51403                    
+                           Corrected Total        63  48.94102                              
+
+                               Root MSE             0.71696    R-Square            0.3488
+                               Dependent Mean       6.61549    Adj R-Sq            0.3383
+                               Coeff Var           10.83761
+
+                                                  Parameter Estimates                                 
+
+                                                                                 95% Confidence Limits
+                                      Parameter    Standard                                           
+                 Variable         DF   Estimate       Error   t Value  Pr > |t|       Lower      Upper
+                 ---------  --------  ---------  ----------  --------  --------  ----------  ---------
+                 Intercept         1    6.17599     0.11768     52.48    <.0001     5.94075    6.41123
+                 profits           1    0.00511  0.00088674      5.76    <.0001     0.00334    0.00688
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2        8.09      0.0175
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.914
+                                          Pr < DW                      0.3731
+                                          Pr > DW                      0.6269
+                                          Number of Observations           64
+                                          1st Order Autocorrelation     0.031
+
+                                       mark_val vs. profits: Modello log-lineare
+
+                                                    mark_                yhat_      yhat_
+                             company                 val      lnmark    linlog1    loglin1
+
+                             Apple Computer          1370    7.22257    1045.38     695.00
+                             Continental Telecom     1892    7.54539    1949.30    1639.10
+                             Eg&G                    1045    6.95177     852.60     639.46
+                             NCR                     3940    8.27894    2154.32    2408.35
+                             Telex                    866    6.76388     992.45     677.82
+
+                                     mark_val vs. profits: Modello log-log-lineare
+
+                                                   The REG Procedure
+                                                    Model: LogLogLin                                                    
+                                    Dependent Variable: lnmark ln(valore di mercato)                                    
+
+                                  Number of Observations Read                       64
+                                  Number of Observations Used                       59
+                                  Number of Observations with Missing Values         5
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  23.74769  23.74769     81.00    <.0001
+                           Error                  57  16.71106   0.29318                    
+                           Corrected Total        58  40.45875                              
+
+                               Root MSE             0.54146    R-Square            0.5870
+                               Dependent Mean       6.66963    Adj R-Sq            0.5797
+                               Coeff Var            8.11825
+
+                                                  Parameter Estimates                                       
+
+                                                                                       95% Confidence Limits
+                                              Parameter  Standard                                           
+           Variable   Label               DF   Estimate     Error   t Value  Pr > |t|       Lower      Upper
+           ---------  ------------  --------  ---------  --------  --------  --------  ----------  ---------
+           Intercept  Intercept            1    3.26165   0.38517      8.47    <.0001     2.49037    4.03293
+           lnprof     ln(profitto)         1    0.79049   0.08783      9.00    <.0001     0.61461    0.96637
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2        0.61      0.7355
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.579
+                                          Pr < DW                      0.0493
+                                          Pr > DW                      0.9507
+                                          Number of Observations           59
+                                          1st Order Autocorrelation     0.198
+
+                                     mark_val vs. profits: Modello log-log-lineare
+
+                                               mark_                yhat_      yhat_      yhat_
+                        company                 val      lnmark    linlog1    loglin1    loglog1
+
+                        Apple Computer          1370    7.22257    1045.38     695.00     766.87
+                        Continental Telecom     1892    7.54539    1949.30    1639.10    1985.68
+                        Eg&G                    1045    6.95177     852.60     639.46     626.04
+                        NCR                     3940    8.27894    2154.32    2408.35    2463.91
+                        Telex                    866    6.76388     992.45     677.82     725.31
+

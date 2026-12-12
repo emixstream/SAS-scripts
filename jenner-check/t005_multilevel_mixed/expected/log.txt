@@ -1,0 +1,268 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* plain-text listing, no date/page stamps, so the captured output is repeatable */
+4          options nodate nonumber;
+5
+6          /* nlschools: the first 88 of the 2287 rows of 02_Dati/nlschools.sas7bdat (seven classes), written out as a DATA step */
+7          data nlschools;
+8            infile datalines dsd truncover;
+9            length id $ 8 class $ 8 COMB $ 4;
+10           input id $ lang IQ class $ GS SES COMB $;
+11         datalines;
+100        ;
+101        run;
+
+NOTE: The data set WORK.NLSCHOOLS has 88 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103        /*************************************************************/
+104        /*---------------- MODELLI MULTILIVELLO ---------------------*/
+105        /*************************************************************/
+106
+107
+108        /***********  SAS 9.4 **********/
+109
+110        /*
+111        ++ Testo di riferimento per il software SAS: Manuale SAS/STAT:
+112        http://support.sas.com/documentation/onlinedoc/stat/index.html#stat121
+113        http://support.sas.com/documentation/cdl/en/statug/66103/HTML/default/viewer.htm#titlepage.htm
+114        http://support.sas.com/documentation/cdl/en/statug/66103/PDF/default/statug.pdf
+115
+116        ++ Altri manuali sono disponibili alla pagina:
+117        http://support.sas.com/documentation/94/index.html
+118        */
+119
+120
+121        /* DIRECTORY DI LAVORO: */
+122        /*Modificare inserendo il percorso opportuno:*/
+123
+124        /* LIBNAME User 'C:\Users\daniele.riggi\Desktop\Esame Vitta - Statistical Modeling\esercitazioni\4a_Esercitazione - Modello Multilevel\SAS - Multilevel\02_Dati'; run; */
+125
+126
+127        /*APRIRE LA VISUALIZZAZIONE DELL'OUTPUT IN HTML*/
+128
+129
+130        /*************************************************************/
+131        /*---------------- MODELLI MULTILIVELLO ---------------------*/
+132        /*************************************************************/
+133        /*Importazione del file 'nlschools.txt' come 'File delimitato'*/
+134
+135        /* DATASET DESCRIPTION:
+136
+137        This dataset contains 2287 rows and the following columns:
+138        lang = language test score (dependent variable)
+139        IQ = Verbal IQ
+140        class = class ID (133 classi in tutto)
+141        GS = Class size: number of eighth-grade pupils recorded in the class
+142           (there may be others: see COMB, and some may have been omitted with missing values).
+143        SES = Social-economic status of pupil's family.
+144        COMB = were the pupils taught in a multi-grade class (0/1)?
+145           Classes which contained pupils from grades 7 and 8 are coded 1, but only eighth-graders were tested.
+146
+147        Ruolo delle variabili:
+148
+149        lang = variabile dipendente di primo livello;
+150        IQ = variabile indipendente di primo livello;
+151        SES = variabile indipendente di primo livello;
+152        GS = variabile indipendente di secondo livello;
+153        COMB = variabile indipendente di secondo livello.
+154           */
+155
+156        title 'Eighth-Grade Pupils in the Netherlands';
+157        data nlschools;
+158        set nlschools;
+159        label lang = "language test score"
+160              IQ = "verbal IQ"
+161        	  class = "class ID"
+162        	  GS = "class size"
+163        	  SES = "family socio-economic status"
+164        	  COMB= "dummy of multi-grade class";
+165        run;
+
+NOTE: There were 88 observations read from the data set WORK.NLSCHOOLS.
+NOTE: The data set WORK.NLSCHOOLS has 88 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+166
+167        proc print data=nlschools(obs=10) label;
+168        run;
+
+NOTE: There were 10 observations read from the data set WORK.NLSCHOOLS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+169
+170        /*---------- ANALISI PRELIMINARE ---------*/
+171
+172        /*Distribuzione di frequenze delle classi*/
+173        proc freq data=nlschools nlevels;
+174        /*
+175        'nlevels'= per visualizzare il numero di livelli (=valori o categorie)
+176                   della variabile di cui si costruisce la distribuzione di frequenze.
+177        */
+178        table class;
+179        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+180
+181
+182        /*Determinazione degli indici di statistica descrittiva*/
+183        title2 'Descriptive indices';
+184         proc means data= nlschools;
+185         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+186        /*n.b.: poiche' nel file di origine le colonne "id", "class", "COMB"
+187        contengono valori scritti fra virgolette, sono interpretate automaticamente da SAS
+188        come variabili in formato stringa. Pertanto non vengono coinvolte nel computo
+189        degli indici di statistica descrittiva.*/
+190
+191        /*Determinazione delle medie di gruppo*/
+192         proc means data= nlschools;
+193         class class /ascending;
+194         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+195
+196        /*Matrice di correlazione*/
+197        title2 'Correlation matrix';
+198        proc corr data=nlschools;
+199        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201
+202        /* BOXPLOTS di lang entro classi*/
+203        /*Procedura preliminare: ordinamento dei dati in base a 'class'*/
+204        title2 'Box plots of lang distribution within classes';
+205         proc sort data=nlschools;
+206        by class;
+207        run;
+NOTE: There were 88 observations read from the data set WORK.NLSCHOOLS.
+NOTE: The data set WORK.NLSCHOOLS has 88 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+208
+209           proc boxplot data=nlschools;
+210              plot lang*class;
+211              inset nobs mean / header = 'Overall Stats' pos=sw;
+212           run;
+NOTE: PROCEDURE BOXPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.10 seconds
+      
+
+213
+214
+215        /*------------------- MODELLI MULTILIVELLO CON PROC MIXED --------------------*/
+216
+217        /* SINTASSI ESSENZIALE:
+218
+219        PROC MIXED < options > ;
+220        CLASS variables ;
+221        ID variables ;
+222        MODEL dependent = < fixed-effects > < / options > ;
+223        RANDOM random-effects < / options > ;
+224        */
+225
+226        /*-------- Modello preliminare: 1-way ANOVA ad effetti fissi ------------*/
+227           /*N.B.: non si tratta di un modello multilivello, poiche' in esso
+228           la struttura gerarchica dei dati, in questo caso a due livelli,
+229           non viene rappresentata mediante l'introduzione degli effetti casuali.
+230           Tuttavia puo' rappresentare un passo preliminare importante
+231           per comprendere al meglio le analisi successive.
+232           La procedura MIXED permette comunque di costruire anche modelli che
+233           contengono solo effetti fissi. */
+234
+235        title '1-way fixed-effects ANOVA';
+236        proc mixed data = nlschools;
+237          class class;
+238          model lang = class / solution chisq cl;
+239         /*Alcune opzioni dello statement 'model':
+240          'solution' = per visualizzare le stime degli effetti fissi;
+241          'chisq' = per visualizzare i test di significativita' per gli effetti fissi;
+242          'cl' = per visualizzare gli intervalli di confidenza per gli effetti fissi basati sulla
+243                 statistica t di Student.
+244          */
+245        run;
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.21 seconds
+      
+
+246
+247
+248        /*--- Costruzione di alcuni modelli multilivello ---*/
+249        /*-------- Empty model: 1-way ANOVA ad effetti casuali ------------*/
+250
+251        /*
+252        LANGij =  0j + rij
+253        where
+254        0j =  00 + u0j
+255
+256        rij ~ N(0, 2)
+257        u0j ~ N(0, 2)
+258
+259
+260        */
+261
+262
+263        title 'Empty model';
+264        proc mixed data = nlschools cl covtest noitprint;
+265        /* Alcune opzioni:
+266        'cl' = per visualizzare gli intervalli di confidenza per le componenti di varianza
+267        		(metodo di Wald, basato sulla distribuzione Chi-Quadrato);
+268        'covtest' = per visualizzare gli standard error asintotici e il test Z di Wald per
+269                    le componenti di varianza;
+270        'noitprint' = per sopprimere in output la visualizzazione della cronologia delle iterazioni.
+271        'method=' = per specificare il metodo di stima. Per default è REML (REstricted Maximum Likelihood).
+272                    Altra possibile opzione: ML.
+273        */
+274          ods output SolutionR =RandomEffects;
+275          /*'ods output SolutionR=' = per salvare in un file di dati esterni le previsioni BLUP degli
+276             effetti casuali con gli intervalli di previsione.*/
+277          class class;
+278          model lang =  / solution chisq cl;
+279          random intercept / subject = class type = un solution cl;
+280         /*Alcune opzioni dello statement 'random' (per indicare i parametri casuali del modello):
+281          'subject=' = per specificare l'unità di secondo livello;
+282          'type=' = per specificare il tipo di struttura della matrice di var-cov degli effetti casuali.
+283                    Opzione: 'un'= matrice di var-cov non strutturata;
+284          'solution' = per visualizzare le previsioni puntuali degli effetti casuali, ossia i valori previsti
+285                       dei residui di secondo livello;
+286          'cl' = per visualizzare gli intervalli di confidenza per gli effetti casuali costruiti con
+287                 la distributione t di Student.
+288          */
+289        run;
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.20 seconds
+      
+
+290        quit;

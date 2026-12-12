@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_intro_datastep",
+  "source_file": "sas/Modello Lineare/SAS/01_Codice/00_codici_INTRO.sas",
+  "source_blob_sha": "ce2c2ebb8cfd024d8218fb303259f24c5d04d481",
+  "source_commit": "ca2aaeccc67f36249d3b2159f93d48485ad2f85b",
+  "notes": "First section of the intro script (inline DATA steps, PROC PRINT/CONTENTS/FREQ with WEIGHT), up to the external-file section. LIBNAME to a local path and the ods listing close / ods html lines are commented out so the listing is captured; text converted from latin1 to UTF-8."
+}

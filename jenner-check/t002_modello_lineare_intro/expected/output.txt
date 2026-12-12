@@ -1,0 +1,1159 @@
+                                                   Dataset: companies
+
+                                                                 attivo                   valore
+                                              settore di           in                       di
+            company                           mercato           bilancio    fatturato    mercato    profitto
+
+            Apple Computer                    HiTech               1022        1754        1370        72.0
+            Continental Telecom               Communication        5074        2557        1892       239.9
+            Eg&G                              HiTech                430        1155        1045        55.7
+            NCR                               HiTech               3940        4317        3940       315.2
+            Telex                             HiTech                478         672         866        67.1
+            AMR                               Transportation       6425        6131        2448       345.8
+            Brooklyn Union Gas                Energy               1117        1038         478        59.7
+            Central Illinois Public Servic    Energy               1633         701         679        74.3
+            Cleveland Electric Illuminatin    Energy               5651        1254        2002       310.7
+            Columbia Gas System               Energy               5835        4053        1601       -93.8
+            Florida Progress                  Energy               3494        1653        1442       160.9
+            Idaho Power                       Energy               1654         451         779        84.8
+            IU International                  Transportation        999        1878         393      -173.5
+            Kansas Power & Light              Energy               1679        1354         687        93.8
+            Mesa Petroleum                    Energy               1257         355         181       167.5
+            Montana Power                     Energy               1743         597         717       121.6
+            Pan Am                            Transportation       2448        3484        1036        48.8
+            Peoples Energy                    Energy               1440        1617         639        81.7
+            Public Service Co of New Mexic    Energy               3010         749        1120       146.3
+            Republic Airlines                 Transportation       1286        1734         361        69.2
+            San Diego Gas & Electric          Energy               3086        1739        1507       202.7
+            TWA                               Transportation       2769        3725         663      -208.4
+            Valero Energy                     Energy               1995        2662         341        34.7
+            Western Air Lines                 Transportation        952        1307         309        35.4
+            Armstrong World Industries        Manufacturing        1093        1679        1070       100.9
+            CBI Industries                    Manufacturing        1128        1516         430       -47.0
+            Dillard Department Stores         Retail                862        1601        1093        66.9
+            Fruehauf                          Manufacturing        1804        2564         483        70.5
+            Giant Food                        Retail                623        2247         797        57.0
+            Great A&P Tea                     Retail               1608        6615         829        56.1
+            Halliburton                       Manufacturing        4662        4781        2988        28.7
+            May Department Stores             Retail               3442        5080        2673       235.4
+            Owens-Corning Fiberglas           Manufacturing        2366        3305        1117       131.2
+            PPG Industries                    Manufacturing        4084        4346        3023       302.7
+            Stop & Shop Cos                   Retail               1112        3689         542        30.3
+            Supermarkets General              Retail               1104        5123         910        63.7
+            Textron                           Manufacturing       10348        5721        1915       223.6
+            Turner                            Manufacturing         752        2149         101        11.1
+            Wickes Cos                        Retail               2957        2806         457        40.6
+            FW Woolworth                      Retail               2535        5958        1921       177.0
+            American Savings Bank FSB         Finance              3614         367          90        14.1
+            Bank South                        Finance              2788         271         304        23.5
+            H&R Block                         Finance               327         542         959        54.1
+            California First Bank             Finance              5401         550         376        25.6
+            Dreyfus                           Finance               401         176        1084        55.6
+            First American                    Finance              4789         453         367        40.2
+            First Empire State                Finance              2548         264         181        22.2
+            First Tennessee National          Finance              5249         527         346        37.8
+            Marine Corp                       Finance              3720         356         211        26.6
+            National City                     Finance             12505        1302         702       108.4
+            Norstar Bancorp                   Finance              8998         882         988        93.0
+            Southeast Banking                 Finance             11052        1097         606        64.9
+            Sovran Financial                  Finance              9672        1037         829        92.6
+            United Financial Group            Finance              4989         518          53        -3.1
+            Air Products                      Other                2687        1870        1890       145.7
+            Bally Manufacturing               Other                1529        1295         444        25.6
+            Community Psychiatric Centers     Medical               278         205         853        44.8
+            Crown Cork & Seal                 Other                 866        1487         944        71.7
+            Ex-Cell-O                         Other                 799        1140         683        57.6
+            Hospital Corp of America          Medical              6259        4152        3090       283.7
+            Liz Claiborne                     Other                 223         557        1040        60.6
+            AH Robins                         Medical               707         706         275        61.4
+            Shared Medical Systems            Medical               252         312         883        41.7
+            Warner Communications             Other                2286        2235        2306       195.3
+
+                                              flusso
+                                                di       numero di                   dum_    dum_    dum_
+            company                            cassa    dipendenti    macrosector    terz    serv    comm
+
+            Apple Computer                     119.5         4.8           1           1       0       0
+            Continental Telecom                578.3        21.9           1           1       0       0
+            Eg&G                                70.8        22.5           1           1       0       0
+            NCR                                566.3        62.0           1           1       0       0
+            Telex                              101.6         5.4           1           1       0       0
+            AMR                                682.5        49.5           2           0       1       0
+            Brooklyn Union Gas                  91.7         3.8           2           0       1       0
+            Central Illinois Public Servic     135.9         2.8           2           0       1       0
+            Cleveland Electric Illuminatin     407.9         6.2           2           0       1       0
+            Columbia Gas System                173.8        10.8           2           0       1       0
+            Florida Progress                   320.3         6.4           2           0       1       0
+            Idaho Power                        130.4         1.6           2           0       1       0
+            IU International                  -108.1        23.3           2           0       1       0
+            Kansas Power & Light               154.6         4.6           2           0       1       0
+            Mesa Petroleum                     304.0         0.6           2           0       1       0
+            Montana Power                      172.4         3.5           2           0       1       0
+            Pan Am                             257.1        25.4           2           0       1       0
+            Peoples Energy                     126.4         3.5           2           0       1       0
+            Public Service Co of New Mexic     209.2         3.4           2           0       1       0
+            Republic Airlines                  145.7        14.3           2           0       1       0
+            San Diego Gas & Electric           335.2         4.9           2           0       1       0
+            TWA                                 12.4        29.1           2           0       1       0
+            Valero Energy                      100.7         2.3           2           0       1       0
+            Western Air Lines                   92.8        10.3           2           0       1       0
+            Armstrong World Industries         164.5        20.8           3           0       0       1
+            CBI Industries                      26.7        13.2           3           0       0       1
+            Dillard Department Stores          106.8        16.0           3           0       0       1
+            Fruehauf                           164.9        26.6           3           0       0       1
+            Giant Food                          93.8        18.6           3           0       0       1
+            Great A&P Tea                      134.0        65.0           3           0       0       1
+            Halliburton                        371.5        66.2           3           0       0       1
+            May Department Stores              361.5        77.3           3           0       0       1
+            Owens-Corning Fiberglas            256.5        25.2           3           0       0       1
+            PPG Industries                     521.7        37.5           3           0       0       1
+            Stop & Shop Cos                     96.9        43.5           3           0       0       1
+            Supermarkets General               133.3        48.5           3           0       0       1
+            Textron                            322.5        49.5           3           0       0       1
+            Turner                              15.2         2.6           3           0       0       1
+            Wickes Cos                          93.5        50.0           3           0       0       1
+            FW Woolworth                       288.0       118.1           3           0       0       1
+            American Savings Bank FSB           24.6         1.1           4           0       0       0
+            Bank South                          28.9         2.1           4           0       0       0
+            H&R Block                           72.5         2.8           4           0       0       0
+            California First Bank               37.5         4.1           4           0       0       0
+            Dreyfus                             57.0         0.7           4           0       0       0
+            First American                      51.4         3.0           4           0       0       0
+            First Empire State                  26.2         2.1           4           0       0       0
+            First Tennessee National            56.2         4.1           4           0       0       0
+            Marine Corp                         34.8         2.4           4           0       0       0
+            National City                      131.4         9.0           4           0       0       0
+            Norstar Bancorp                    119.0         7.4           4           0       0       0
+            Southeast Banking                   97.6         7.0           4           0       0       0
+            Sovran Financial                   118.2         8.2           4           0       0       0
+            United Financial Group              -0.3         0.8           4           0       0       0
+            Air Products                       352.2        18.2           5           0       0       0
+            Bally Manufacturing                137.0        19.4           5           0       0       0
+            Community Psychiatric Centers       50.5         3.8           5           0       0       0
+            Crown Cork & Seal                  115.4        12.6           5           0       0       0
+            Ex-Cell-O                           89.2        15.4           5           0       0       0
+            Hospital Corp of America           524.5        62.0           5           0       0       0
+            Liz Claiborne                       63.7         1.9           5           0       0       0
+            AH Robins                           77.8         6.1           5           0       0       0
+            Shared Medical Systems              60.6         3.3           5           0       0       0
+            Warner Communications              219.0         8.0           5           0       0       0
+
+
+                                              dum_     dum_
+            company                            fin    other
+
+            Apple Computer                      0       0
+            Continental Telecom                 0       0
+            Eg&G                                0       0
+            NCR                                 0       0
+            Telex                               0       0
+            AMR                                 0       0
+            Brooklyn Union Gas                  0       0
+            Central Illinois Public Servic      0       0
+            Cleveland Electric Illuminatin      0       0
+            Columbia Gas System                 0       0
+            Florida Progress                    0       0
+            Idaho Power                         0       0
+            IU International                    0       0
+            Kansas Power & Light                0       0
+            Mesa Petroleum                      0       0
+            Montana Power                       0       0
+            Pan Am                              0       0
+            Peoples Energy                      0       0
+            Public Service Co of New Mexic      0       0
+            Republic Airlines                   0       0
+            San Diego Gas & Electric            0       0
+            TWA                                 0       0
+            Valero Energy                       0       0
+            Western Air Lines                   0       0
+            Armstrong World Industries          0       0
+            CBI Industries                      0       0
+            Dillard Department Stores           0       0
+            Fruehauf                            0       0
+            Giant Food                          0       0
+            Great A&P Tea                       0       0
+            Halliburton                         0       0
+            May Department Stores               0       0
+            Owens-Corning Fiberglas             0       0
+            PPG Industries                      0       0
+            Stop & Shop Cos                     0       0
+            Supermarkets General                0       0
+            Textron                             0       0
+            Turner                              0       0
+            Wickes Cos                          0       0
+            FW Woolworth                        0       0
+            American Savings Bank FSB           1       0
+            Bank South                          1       0
+            H&R Block                           1       0
+            California First Bank               1       0
+            Dreyfus                             1       0
+            First American                      1       0
+            First Empire State                  1       0
+            First Tennessee National            1       0
+            Marine Corp                         1       0
+            National City                       1       0
+            Norstar Bancorp                     1       0
+            Southeast Banking                   1       0
+            Sovran Financial                    1       0
+            United Financial Group              1       0
+            Air Products                        0       1
+            Bally Manufacturing                 0       1
+            Community Psychiatric Centers       0       1
+            Crown Cork & Seal                   0       1
+            Ex-Cell-O                           0       1
+            Hospital Corp of America            0       1
+            Liz Claiborne                       0       1
+            AH Robins                           0       1
+            Shared Medical Systems              0       1
+            Warner Communications               0       1
+
+                                                   Dataset: companies
+                             Medie, deviazioni standard, minimo e massimo valori osservati
+
+                                                  The MEANS Procedure
+
+        Variable    Label                    N            Mean         Std Dev         Minimum          Maximum
+        -------------------------------------------------------------------------------------------------------
+        mark_val    valore di mercato       64    1036.7031250     835.9870448      53.0000000     3940.0000000
+        assets      attivo in bilancio      64    2997.4375000    2785.2850977     223.0000000    12505.0000000
+        sales       fatturato               64    2006.5312500    1703.5216462     176.0000000     6615.0000000
+        profits     profitto                64      86.0062500     101.8658095    -208.4000000      345.8000000
+        cash        flusso di cassa         64     169.9625000     158.4252109    -108.1000000      682.5000000
+        employ      numero di dipendenti    64      18.8593750      23.3363380       0.6000000      118.1000000
+        -------------------------------------------------------------------------------------------------------
+
+                                                   Dataset: companies
+                             Medie, deviazioni standard, minimo e massimo valori osservati
+
+                                                  The MEANS Procedure
+
+       Variable       Label                    N            Mean         Std Dev         Minimum          Maximum
+       ----------------------------------------------------------------------------------------------------------
+       assets         attivo in bilancio      64    2997.4375000    2785.2850977     223.0000000    12505.0000000
+       sales          fatturato               64    2006.5312500    1703.5216462     176.0000000     6615.0000000
+       mark_val       valore di mercato       64    1036.7031250     835.9870448      53.0000000     3940.0000000
+       profits        profitto                64      86.0062500     101.8658095    -208.4000000      345.8000000
+       cash           flusso di cassa         64     169.9625000     158.4252109    -108.1000000      682.5000000
+       employ         numero di dipendenti    64      18.8593750      23.3363380       0.6000000      118.1000000
+       macrosector                            64       3.0781250       1.2124315       1.0000000        5.0000000
+       dum_terz                               64       0.0781250       0.2704897       0.0000000        1.0000000
+       dum_serv                               64       0.2968750       0.4604927       0.0000000        1.0000000
+       dum_comm                               64       0.2500000       0.4364358       0.0000000        1.0000000
+       dum_fin                                64       0.2187500       0.4166667       0.0000000        1.0000000
+       dum_other                              64       0.1562500       0.3659625       0.0000000        1.0000000
+       ----------------------------------------------------------------------------------------------------------
+
+                                                   Dataset: companies
+                             Medie, deviazioni standard, minimo e massimo valori osservati
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.COMPANIES         Observations          64
+                         Member Type          DATA                   Variables             14
+                         Engine               PARQUET                Indexes               0
+                         Created              12/12/2026 16:26:00    Observation Length    152
+                         Last Modified        12/12/2026 16:26:00    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    107
+Filename            /tmp/work/r_cc8d08b7107b4d7ebcf6c26e7642a55b/work/baf8aedb-d89d-46c6-b174-2cbf6920a7a9/companies.par
+                    quet
+Release Created     1.5.139
+Host Created        LINUX
+Inode Number        15815575
+Access Permission   rw-r--r--
+File Size (bytes)   11280
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                 #    Variable       Type    Len    Label
+
+                                 3    assets         Num       8    attivo in bilancio
+                                 7    cash           Num       8    flusso di cassa
+                                 1    company        Char     30
+                                12    dum_comm       Num       8
+                                13    dum_fin        Num       8
+                                14    dum_other      Num       8
+                                11    dum_serv       Num       8
+                                10    dum_terz       Num       8
+                                 8    employ         Num       8    numero di dipendenti
+                                 9    macrosector    Num       8
+                                 5    mark_val       Num       8    valore di mercato
+                                 6    profits        Num       8    profitto
+                                 4    sales          Num       8    fatturato
+                                 2    sector         Char     20    settore di mercato
+
+                                                   Dataset: companies
+                             Medie, deviazioni standard, minimo e massimo valori osservati
+
+                                                  The MEANS Procedure
+
+       Variable       Label                    N            Mean         Std Dev         Minimum          Maximum
+       ----------------------------------------------------------------------------------------------------------
+       assets         attivo in bilancio      64    2997.4375000    2785.2850977     223.0000000    12505.0000000
+       sales          fatturato               64    2006.5312500    1703.5216462     176.0000000     6615.0000000
+       mark_val       valore di mercato       64    1036.7031250     835.9870448      53.0000000     3940.0000000
+       profits        profitto                64      86.0062500     101.8658095    -208.4000000      345.8000000
+       cash           flusso di cassa         64     169.9625000     158.4252109    -108.1000000      682.5000000
+       employ         numero di dipendenti    64      18.8593750      23.3363380       0.6000000      118.1000000
+       macrosector                            64       3.0781250       1.2124315       1.0000000        5.0000000
+       dum_terz                               64       0.0781250       0.2704897       0.0000000        1.0000000
+       dum_serv                               64       0.2968750       0.4604927       0.0000000        1.0000000
+       dum_comm                               64       0.2500000       0.4364358       0.0000000        1.0000000
+       dum_fin                                64       0.2187500       0.4166667       0.0000000        1.0000000
+       dum_other                              64       0.1562500       0.3659625       0.0000000        1.0000000
+       ----------------------------------------------------------------------------------------------------------
+
+                                                   Dataset: companies
+                                                Matrice di correlazione
+
+                                                   The CORR Procedure
+
+  12  Variables:  assets   sales    mark_val profits  cash     employ   macrosector dum_terz dum_serv dum_comm dum_fin
+                  dum_other
+
+
+                                                   Simple Statistics
+
+        Variable            N        Mean     Std Dev         Sum     Minimum      Maximum  Label
+
+        assets             64  2997.43750  2785.28510      191836   223.00000  12505.00000  attivo in bilancio
+        sales              64  2006.53125  1703.52165      128418   176.00000   6615.00000  fatturato
+        mark_val           64  1036.70313   835.98704       66349    53.00000   3940.00000  valore di mercato
+        profits            64    86.00625   101.86581        5504  -208.40000    345.80000  profitto
+        cash               64   169.96250   158.42521       10878  -108.10000    682.50000  flusso di cassa
+        employ             64    18.85938    23.33634        1207     0.60000    118.10000  numero di dipendenti
+        macrosector        64     3.07813     1.21243   197.00000     1.00000      5.00000
+        dum_terz           64     0.07813     0.27049     5.00000     0.00000      1.00000
+        dum_serv           64     0.29688     0.46049    19.00000     0.00000      1.00000
+        dum_comm           64     0.25000     0.43644    16.00000     0.00000      1.00000
+        dum_fin            64     0.21875     0.41667    14.00000     0.00000      1.00000
+        dum_other          64     0.15625     0.36596    10.00000     0.00000      1.00000
+
+
+                                       Pearson Correlation Coefficients, N = 64
+
+                                          assets         sales      mark_val       profits          cash        employ
+
+ assets       attivo in bilancio         1.00000       0.17727       0.24415       0.28308       0.30369       0.11052
+ sales        fatturato                  0.17727       1.00000       0.59742       0.31725       0.56305       0.86345
+ mark_val     valore di mercato          0.24415       0.59742       1.00000       0.69863       0.83544       0.58732
+ profits      profitto                   0.28308       0.31725       0.69863       1.00000       0.85560       0.32526
+ cash         flusso di cassa            0.30369       0.56305       0.83544       0.85560       1.00000       0.49201
+ employ       numero di dipendenti       0.11052       0.86345       0.58732       0.32526       0.49201       1.00000
+ macrosector                             0.10565      -0.23951      -0.13907      -0.11057      -0.26716      -0.09963
+ dum_terz                               -0.08518       0.01455       0.27583       0.18427       0.21732       0.05608
+ dum_serv                               -0.10492      -0.03323      -0.09543      -0.02434       0.11219      -0.22456
+ dum_comm                               -0.09766       0.57805       0.16366       0.06162       0.09915       0.58732
+ dum_fin                                 0.46624      -0.44165      -0.33803      -0.20516      -0.36658      -0.34156
+ dum_other                              -0.21939      -0.15547       0.10589       0.05452      -0.00266      -0.07043
+
+
+                                     macrosector      dum_terz      dum_serv      dum_comm       dum_fin     dum_other
+
+ assets       attivo in bilancio         0.10565      -0.08518      -0.10492      -0.09766       0.46624      -0.21939
+ sales        fatturato                 -0.23951       0.01455      -0.03323       0.57805      -0.44165      -0.15547
+ mark_val     valore di mercato         -0.13907       0.27583      -0.09543       0.16366      -0.33803       0.10589
+ profits      profitto                  -0.11057       0.18427      -0.02434       0.06162      -0.20516       0.05452
+ cash         flusso di cassa           -0.26716       0.21732       0.11219       0.09915      -0.36658      -0.00266
+ employ       numero di dipendenti      -0.09963       0.05608      -0.22456       0.58732      -0.34156      -0.07043
+ macrosector                             1.00000      -0.50291      -0.58237      -0.03750       0.40552       0.68753
+ dum_terz                               -0.50291       1.00000      -0.18916      -0.16807      -0.15404      -0.12527
+ dum_serv                               -0.58237      -0.18916       1.00000      -0.37515      -0.34383      -0.27962
+ dum_comm                               -0.03750      -0.16807      -0.37515       1.00000      -0.30551      -0.24845
+ dum_fin                                 0.40552      -0.15404      -0.34383      -0.30551       1.00000      -0.22771
+ dum_other                               0.68753      -0.12527      -0.27962      -0.24845      -0.22771       1.00000
+                                                   Dataset: companies
+                                                Matrice di correlazione
+
+                                                   The CORR Procedure
+
+  12  Variables:  assets   sales    mark_val profits  cash     employ   macrosector dum_terz dum_serv dum_comm dum_fin
+                  dum_other
+
+
+                                                   Simple Statistics
+
+        Variable            N        Mean     Std Dev         Sum     Minimum      Maximum  Label
+
+        assets             64  2997.43750  2785.28510      191836   223.00000  12505.00000  attivo in bilancio
+        sales              64  2006.53125  1703.52165      128418   176.00000   6615.00000  fatturato
+        mark_val           64  1036.70313   835.98704       66349    53.00000   3940.00000  valore di mercato
+        profits            64    86.00625   101.86581        5504  -208.40000    345.80000  profitto
+        cash               64   169.96250   158.42521       10878  -108.10000    682.50000  flusso di cassa
+        employ             64    18.85938    23.33634        1207     0.60000    118.10000  numero di dipendenti
+        macrosector        64     3.07813     1.21243   197.00000     1.00000      5.00000
+        dum_terz           64     0.07813     0.27049     5.00000     0.00000      1.00000
+        dum_serv           64     0.29688     0.46049    19.00000     0.00000      1.00000
+        dum_comm           64     0.25000     0.43644    16.00000     0.00000      1.00000
+        dum_fin            64     0.21875     0.41667    14.00000     0.00000      1.00000
+        dum_other          64     0.15625     0.36596    10.00000     0.00000      1.00000
+
+
+                                        Pearson Correlation Coefficients, N = 64
+                                              Prob > |r| under H0: Rho=0
+
+                             assets         sales      mark_val       profits          cash        employ   macrosector
+
+ assets                     1.00000       0.17727       0.24415       0.28308       0.30369       0.11052       0.10565
+ attivo in bilancio                        0.1611        0.0519        0.0234        0.0147        0.3846        0.4060
+
+ sales                      0.17727       1.00000       0.59742       0.31725       0.56305       0.86345      -0.23951
+ fatturato                   0.1611                      <.0001        0.0106        <.0001        <.0001        0.0566
+
+ mark_val                   0.24415       0.59742       1.00000       0.69863       0.83544       0.58732      -0.13907
+ valore di mercato           0.0519        <.0001                      <.0001        <.0001        <.0001        0.2731
+
+ profits                    0.28308       0.31725       0.69863       1.00000       0.85560       0.32526      -0.11057
+ profitto                    0.0234        0.0106        <.0001                      <.0001        0.0087        0.3844
+
+ cash                       0.30369       0.56305       0.83544       0.85560       1.00000       0.49201      -0.26716
+ flusso di cassa             0.0147        <.0001        <.0001        <.0001                      <.0001        0.0328
+
+ employ                     0.11052       0.86345       0.58732       0.32526       0.49201       1.00000      -0.09963
+ numero di dipendenti        0.3846        <.0001        <.0001        0.0087        <.0001                      0.4334
+
+ macrosector                0.10565      -0.23951      -0.13907      -0.11057      -0.26716      -0.09963       1.00000
+                             0.4060        0.0566        0.2731        0.3844        0.0328        0.4334
+
+ dum_terz                  -0.08518       0.01455       0.27583       0.18427       0.21732       0.05608      -0.50291
+                             0.5033        0.9092        0.0274        0.1449        0.0845        0.6598        <.0001
+
+ dum_serv                  -0.10492      -0.03323      -0.09543      -0.02434       0.11219      -0.22456      -0.58237
+                             0.4093        0.7944        0.4532        0.8486        0.3775        0.0744        <.0001
+
+ dum_comm                  -0.09766       0.57805       0.16366       0.06162       0.09915       0.58732      -0.03750
+                             0.4427        <.0001        0.1963        0.6286        0.4357        <.0001        0.7686
+
+ dum_fin                    0.46624      -0.44165      -0.33803      -0.20516      -0.36658      -0.34156       0.40552
+                             0.0001        0.0003        0.0063        0.1039        0.0029        0.0057        0.0009
+
+ dum_other                 -0.21939      -0.15547       0.10589       0.05452      -0.00266      -0.07043       0.68753
+                             0.0815        0.2199        0.4050        0.6688        0.9833        0.5802        <.0001
+
+
+                                         dum_terz      dum_serv      dum_comm       dum_fin     dum_other
+
+               assets                    -0.08518      -0.10492      -0.09766       0.46624      -0.21939
+               attivo in bilancio          0.5033        0.4093        0.4427        0.0001        0.0815
+
+               sales                      0.01455      -0.03323       0.57805      -0.44165      -0.15547
+               fatturato                   0.9092        0.7944        <.0001        0.0003        0.2199
+
+               mark_val                   0.27583      -0.09543       0.16366      -0.33803       0.10589
+               valore di mercato           0.0274        0.4532        0.1963        0.0063        0.4050
+
+               profits                    0.18427      -0.02434       0.06162      -0.20516       0.05452
+               profitto                    0.1449        0.8486        0.6286        0.1039        0.6688
+
+               cash                       0.21732       0.11219       0.09915      -0.36658      -0.00266
+               flusso di cassa             0.0845        0.3775        0.4357        0.0029        0.9833
+
+               employ                     0.05608      -0.22456       0.58732      -0.34156      -0.07043
+               numero di dipendenti        0.6598        0.0744        <.0001        0.0057        0.5802
+
+               macrosector               -0.50291      -0.58237      -0.03750       0.40552       0.68753
+                                           <.0001        <.0001        0.7686        0.0009        <.0001
+
+               dum_terz                   1.00000      -0.18916      -0.16807      -0.15404      -0.12527
+                                                         0.1344        0.1843        0.2242        0.3240
+
+               dum_serv                  -0.18916       1.00000      -0.37515      -0.34383      -0.27962
+                                           0.1344                      0.0023        0.0054        0.0252
+
+               dum_comm                  -0.16807      -0.37515       1.00000      -0.30551      -0.24845
+                                           0.1843        0.0023                      0.0141        0.0477
+
+               dum_fin                   -0.15404      -0.34383      -0.30551       1.00000      -0.22771
+                                           0.2242        0.0054        0.0141                      0.0704
+
+               dum_other                 -0.12527      -0.27962      -0.24845      -0.22771       1.00000
+                                           0.3240        0.0252        0.0477        0.0704
+                               Modello di regressione lineare semplice: Profits vs. Cash
+
+                                                   The REG Procedure
+
+                                                 Descriptive Statistics                           
+
+                      Variable          Sum       Mean  Uncorrected SS     Variance  Std Deviation
+                      --------  -----------  ---------  --------------  -----------  -------------
+                      cash      10877.60000  169.96250   3429992.58000  25098.54746      158.42521
+                      profits    5504.40000   86.00625   1127141.32000  10376.64313      101.86581
+
+                                                   Correlation Matrix     
+
+                                              Variable      cash   profits
+                                              --------  --------  --------
+                                              cash       1.00000   0.85560
+                                              profits    0.85560   1.00000
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                          Dependent Variable: profits profitto                                          
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   1    478565      478565    169.39    <.0001
+                          Error                  62    175164  2825.22142                    
+                          Corrected Total        63    653729                                
+
+                               Root MSE            53.15281    R-Square            0.7321
+                               Dependent Mean      86.00625    Adj R-Sq            0.7277
+                               Coeff Var           61.80110
+
+                                                    Parameter Estimates                                                    
+
+                                                                                                      95% Confidence Limits
+                                      Parameter  Standard                                                                  
+Variable   Label                  DF   Estimate     Error   t Value  Pr > |t|  Standardized Estimate       Lower      Upper
+---------  ---------------  --------  ---------  --------  --------  --------  ---------------------  ----------  ---------
+Intercept  Intercept               1   -7.49748   9.78562     -0.77    0.4465                      0   -27.05865   12.06370
+cash       flusso di cassa         1    0.55014   0.04227     13.01    <.0001                0.85560     0.46565    0.63464
+
+                                           Valori estremi di profits e assets
+
+                                                The UNIVARIATE Procedure
+                                             Variable:  profits  (profitto)
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     86.00625     Std Deviation          101.86581
+                                 Median   64.30000     Variance                   10377
+                                 Mode     25.60000     Range                  554.20000
+                                                       Interquartile Range     89.80000
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max       345.8
+                                                99%            345.8
+                                                95%            302.7
+                                                90%            235.4
+                                                75% Q3         126.4
+                                                50% Median      64.3
+                                                25% Q1          36.6
+                                                10%             14.1
+                                                5%             -47.0
+                                                1%            -208.4
+                                                0% Min        -208.4
+
+                                                  Extreme Observations                                     
+
+                               Lowest                                         Highest
+                Value  company                      Obs     Value  company                              Obs
+             --------  ----------------------  --------  --------  ------------------------------  --------
+               -208.4  TWA                           22     283.7  Hospital Corp of America              60
+               -173.5  IU International              13     302.7  PPG Industries                        34
+                -93.8  Columbia Gas System           10     310.7  Cleveland Electric Illuminatin         9
+                -47.0  CBI Industries                26     315.2  NCR                                    4
+                 -3.1  United Financial Group        54     345.8  AMR                                    6
+
+
+                                                The UNIVARIATE Procedure
+                                        Variable:  assets  (attivo in bilancio)
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     2997.438     Std Deviation               2785
+                                 Median   2140.500     Variance                 7757813
+                                 Mode           .      Range                      12282
+                                                       Interquartile Range         2954
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max     12505.0
+                                                99%          12505.0
+                                                95%           9672.0
+                                                90%           6259.0
+                                                75% Q3        4012.0
+                                                50% Median    2140.5
+                                                25% Q1        1057.5
+                                                10%            478.0
+                                                5%             327.0
+                                                1%             223.0
+                                                0% Min         223.0
+
+                                                  Extreme Observations                                  
+
+                                     Lowest                                       Highest
+                   Value  company                             Obs     Value  company                 Obs
+                --------  -----------------------------  --------  --------  -----------------  --------
+                     223  Liz Claiborne                        61      8998  Norstar Bancorp          51
+                     252  Shared Medical Systems               63      9672  Sovran Financial         53
+                     278  Community Psychiatric Centers        57     10348  Textron                  37
+                     327  H&R Block                            43     11052  Southeast Banking        52
+                     401  Dreyfus                              45     12505  National City            50
+
+                                           Valori estremi di profits e assets
+                                          Prima procedura: Var. dummy outlier
+                                               Distribuzioni di frequenze
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           dum_out_prof    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          62       96.88            62        96.88
+                                      1           2        3.13            64       100.00
+
+                                                                    Cumulative    Cumulative
+                            dum_out_ass    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      0          59       92.19            59        92.19
+                                      1           5        7.81            64       100.00
+                                           Valori estremi di profits e assets
+                                         Seconda procedura: Var. dummy outlier
+                                               Distribuzioni di frequenze
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           dum_out_prof2    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          62       96.88            62        96.88
+                                       1           2        3.13            64       100.00
+
+                                                                    Cumulative    Cumulative
+                           dum_out_ass2    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          59       92.19            59        92.19
+                                      1           5        7.81            64       100.00
+                                           Valori estremi di profits e assets
+                                                 Variabile var_outlier
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            var_outlier    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      0          57       89.06            57        89.06
+                                      1           7       10.94            64       100.00
+                                           Valori estremi di profits e assets
+                                                 Variabile var_outlier
+
+                                                                               var_
+                                   company              profits    assets    outlier
+
+                                   IU International      -173.5       999       1
+                                   TWA                   -208.4      2769       1
+                                   Textron                223.6     10348       1
+                                   National City          108.4     12505       1
+                                   Norstar Bancorp         93.0      8998       1
+                                   Southeast Banking       64.9     11052       1
+                                   Sovran Financial        92.6      9672       1
+
+                              Modello di regressione lineare semplice: Assets vs. Profits
+
+                                                   The REG Procedure
+
+                                                 Descriptive Statistics                              
+
+                   Variable           Sum        Mean    Uncorrected SS       Variance  Std Deviation
+                   --------  ------------  ----------  ----------------  -------------  -------------
+                   profits     5504.40000    86.00625     1127141.32000    10376.64313      101.86581
+                   assets    191836.00000  2997.43750  1063758644.00000  7757813.07540     2785.28510
+
+                                                   Correlation Matrix     
+
+                                              Variable   profits    assets
+                                              --------  --------  --------
+                                              profits    1.00000   0.28308
+                                              assets     0.28308   1.00000
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   1   39166186  39166186      5.40    0.0234
+                           Error                  62  449576038   7251226                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2692.81013    R-Square            0.0801
+                               Dependent Mean    2997.43750    Adj R-Sq            0.0653
+                               Coeff Var           89.83707
+
+                                                  Parameter Estimates                                                   
+
+                                                                                                  95% Confidence Limits
+                                 Parameter   Standard                                                                   
+Variable   Label            DF    Estimate      Error   t Value  Pr > |t|  Standardized Estimate       Lower       Upper
+---------  ---------  --------  ----------  ---------  --------  --------  ---------------------  ----------  ----------
+Intercept  Intercept         1  2331.72465  441.98366      5.28    <.0001                      0  1448.21190  3215.23741
+profits    profitto          1     7.74028    3.33048      2.32    0.0234                0.28308     1.08275    14.39782
+
+                              Modello di regressione lineare semplice: Assets vs. Profits
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   1   39166186  39166186      5.40    0.0234
+                           Error                  62  449576038   7251226                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2692.81013    R-Square            0.0801
+                               Dependent Mean    2997.43750    Adj R-Sq            0.0653
+                               Coeff Var           89.83707
+
+                                                  Parameter Estimates                           
+
+                                                        Parameter   Standard                    
+                       Variable   Label            DF    Estimate      Error   t Value  Pr > |t|
+                       ---------  ---------  --------  ----------  ---------  --------  --------
+                       Intercept  Intercept         1  2331.72465  441.98366      5.28    <.0001
+                       profits    profitto          1     7.74028    3.33048      2.32    0.0234
+
+                                Polinomio di regressione di grado 2: Assets vs. Profits
+
+                                                   The REG Procedure
+
+                                                Descriptive Statistics                                 
+
+                Variable            Sum         Mean     Uncorrected SS         Variance  Std Deviation
+                --------  -------------  -----------  -----------------  ---------------  -------------
+                profits      5504.40000     86.00625      1127141.32000      10376.64313      101.86581
+                profits2  1127141.32000  17611.58313  68020511891.32001  764599505.40504    27651.39247
+                assets     191836.00000   2997.43750   1063758644.00000    7757813.07540     2785.28510
+
+                                                   Correlation Matrix          
+
+                                         Variable   profits  profits2    assets
+                                         --------  --------  --------  --------
+                                         profits    1.00000   0.73729   0.28308
+                                         profits2   0.73729   1.00000   0.31513
+                                         assets     0.28308   0.31513   1.00000
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   2   51293209  25646605      3.58    0.0340
+                           Error                  61  437449015   7171295                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2677.92743    R-Square            0.1049
+                               Dependent Mean    2997.43750    Adj R-Sq            0.0756
+                               Coeff Var           89.34056
+
+                                                  Parameter Estimates                                             
+
+                                                                                            95% Confidence Limits
+                                                  Parameter   Standard                                            
+      Variable   Label                       DF    Estimate      Error   t Value  Pr > |t|       Lower       Upper
+      ---------  --------------------  --------  ----------  ---------  --------  --------  ----------  ----------
+      Intercept  Intercept                    1  2322.36366  439.59984      5.28    <.0001  1443.32946  3201.39786
+      profits    profitto                     1     3.03981    4.90259      0.62    0.5375    -6.76353    12.84314
+      profits2   profitto al quadrato         1     0.02349    0.01806      1.30    0.1984    -0.01263     0.05960
+
+                               Polinomi di regressione senza outliers: Assets vs. Profits
+
+                                                   The REG Procedure
+
+                                                 Descriptive Statistics                                
+
+                 Variable           Sum         Mean     Uncorrected SS         Variance  Std Deviation
+                 --------  ------------  -----------  -----------------  ---------------  -------------
+                 profits     5303.80000     93.04912       970425.22000       8516.27290       92.28365
+                 assets    135493.00000   2377.07018    494978861.00000    3087544.49499     1757.14100
+                 profits2  970425.22000  17025.00386  62424308486.49101  819693131.61590    28630.28347
+
+                                                   Correlation Matrix          
+
+                                         Variable   profits    assets  profits2
+                                         --------  --------  --------  --------
+                                         profits    1.00000   0.39457   0.92883
+                                         assets     0.39457   1.00000   0.56043
+                                         profits2   0.92883   0.56043   1.00000
+
+                                                   The REG Procedure
+                                                     Model: Linear                                                      
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        57
+                                         Number of Observations Used        57
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   1   26918072  26918072     10.14    0.0024
+                           Error                  55  145984420   2654262                    
+                           Corrected Total        56  172902492                              
+
+                               Root MSE          1629.19065    R-Square            0.1557
+                               Dependent Mean    2377.07018    Adj R-Sq            0.1403
+                               Coeff Var           68.53776
+
+                                                  Parameter Estimates                                       
+
+                                                                                      95% Confidence Limits
+                                            Parameter   Standard                                            
+           Variable   Label            DF    Estimate      Error   t Value  Pr > |t|       Lower       Upper
+           ---------  ---------  --------  ----------  ---------  --------  --------  ----------  ----------
+           Intercept  Intercept         1  1678.00856  307.81992      5.45    <.0001  1061.12365  2294.89346
+           profits    profitto          1     7.51282    2.35914      3.18    0.0024     2.78501    12.24064
+
+                                                   The REG Procedure
+                                                    Model: Quadratic                                                    
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        57
+                                         Number of Observations Used        57
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   2   74296188  37148094     20.34    <.0001
+                           Error                  54   98606304   1826043                    
+                           Corrected Total        56  172902492                              
+
+                               Root MSE          1351.31146    R-Square            0.4297
+                               Dependent Mean    2377.07018    Adj R-Sq            0.4086
+                               Coeff Var           56.84777
+
+                                                  Parameter Estimates                                             
+
+                                                                                            95% Confidence Limits
+                                                  Parameter   Standard                                            
+      Variable   Label                       DF    Estimate      Error   t Value  Pr > |t|       Lower       Upper
+      ---------  --------------------  --------  ----------  ---------  --------  --------  ----------  ----------
+      Intercept  Intercept                    1  2526.76144  304.87998      8.29    <.0001  1915.51388  3138.00900
+      profits    profitto                     1   -17.47412    5.28133     -3.31    0.0017   -28.06255    -6.88570
+      profits2   profitto al quadrato         1     0.08671    0.01702      5.09    <.0001     0.05258     0.12084
+
+                              Polinomi di regressione fino al 5° grado: Assets vs. Employ
+
+                                                   The REG Procedure
+
+                                                 Descriptive Statistics                                                
+
+ Variable                Sum             Mean               Uncorrected SS                   Variance     Std Deviation
+ --------  -----------------  ---------------  ---------------------------  -------------------------  ----------------
+ employ           1207.00000         18.85938                  57072.10000                  544.58467          23.33634
+ assets         191836.00000       2997.43750             1063758644.00000              7757813.07540        2785.28510
+ employ2         57072.10000        891.75156              329847634.91620              4427833.34232        2104.24175
+ employ3       3927999.05800      61374.98528          3269608017010.69482          48071859248.27272      219252.95722
+ employ4     329847634.91620    5153869.29557      40403053376863488.00000      614334313953237.50000    24785768.37528
+ employ5   31490887124.29930  492045111.31718  540471578376272084992.00000  8332962560566979584.00000  2886687125.50685
+
+                                                   Correlation Matrix                         
+
+                          Variable    employ    assets   employ2   employ3   employ4   employ5
+                          --------  --------  --------  --------  --------  --------  --------
+                          employ     1.00000   0.11052   0.92178   0.79346   0.69348   0.63047
+                          assets     0.11052   1.00000   0.07541   0.03628   0.00951  -0.00522
+                          employ2    0.92178   0.07541   1.00000   0.96292   0.90556   0.86153
+                          employ3    0.79346   0.03628   0.96292   1.00000   0.98588   0.96481
+                          employ4    0.69348   0.00951   0.90556   0.98588   1.00000   0.99512
+                          employ5    0.63047  -0.00522   0.86153   0.96481   0.99512   1.00000
+
+                                                   The REG Procedure
+                                                     Model: Linear                                                      
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   1    5969458   5969458      0.77    0.3846
+                           Error                  62  482772765   7786658                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2790.45830    R-Square            0.0122
+                               Dependent Mean    2997.43750    Adj R-Sq           -0.0037
+                               Coeff Var           93.09480
+
+                                                  Parameter Estimates                                             
+
+                                                                                            95% Confidence Limits
+                                                  Parameter   Standard                                            
+      Variable   Label                       DF    Estimate      Error   t Value  Pr > |t|       Lower       Upper
+      ---------  --------------------  --------  ----------  ---------  --------  --------  ----------  ----------
+      Intercept  Intercept                    1  2748.67107  449.87773      6.11    <.0001  1849.37830  3647.96383
+      employ     numero di dipendenti         1    13.19060   15.06512      0.88    0.3846   -16.92415    43.30534
+
+                                                   The REG Procedure
+                                                    Model: Quadratic                                                    
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   2    8246568   4123284      0.52    0.5951
+                           Error                  61  480495656   7876978                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2806.59544    R-Square            0.0169
+                               Dependent Mean    2997.43750    Adj R-Sq           -0.0154
+                               Coeff Var           93.63316
+
+                                                  Parameter Estimates                                             
+
+                                                                                            95% Confidence Limits
+                                                  Parameter   Standard                                            
+      Variable   Label                       DF    Estimate      Error   t Value  Pr > |t|       Lower       Upper
+      ---------  --------------------  --------  ----------  ---------  --------  --------  ----------  ----------
+      Intercept  Intercept                    1  2591.18946  539.00586      4.81    <.0001  1513.38063  3668.99828
+      employ     numero di dipendenti         1    32.55976   39.08145      0.83    0.4080   -45.58842   110.70794
+      employ2                                 1    -0.23303    0.43342     -0.54    0.5928    -1.09971     0.63364
+
+                                                   The REG Procedure
+                                                      Model: Cubic                                                      
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   3   12254552   4084851      0.51    0.6739
+                           Error                  60  476487672   7941461                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2818.05983    R-Square            0.0251
+                               Dependent Mean    2997.43750    Adj R-Sq           -0.0237
+                               Coeff Var           94.01563
+
+                                                  Parameter Estimates                                             
+
+                                                                                            95% Confidence Limits
+                                                  Parameter   Standard                                            
+      Variable   Label                       DF    Estimate      Error   t Value  Pr > |t|       Lower       Upper
+      ---------  --------------------  --------  ----------  ---------  --------  --------  ----------  ----------
+      Intercept  Intercept                    1  2877.23967  674.56209      4.27    <.0001  1527.91458  4226.56476
+      employ     numero di dipendenti         1   -25.01623   90.04570     -0.28    0.7821  -205.13446   155.10199
+      employ2                                 1     1.33731    2.25289      0.59    0.5550    -3.16914     5.84376
+      employ3                                 1    -0.00979    0.01377     -0.71    0.4802    -0.03734     0.01777
+
+                                                   The REG Procedure
+                                                     Model: Quartic                                                     
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   4   12722415   3180604      0.39    0.8120
+                           Error                  59  476019809   8068132                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2840.44580    R-Square            0.0260
+                               Dependent Mean    2997.43750    Adj R-Sq           -0.0400
+                               Coeff Var           94.76247
+
+                                                  Parameter Estimates                                              
+
+                                                                                             95% Confidence Limits
+                                                  Parameter    Standard                                            
+     Variable   Label                       DF     Estimate       Error   t Value  Pr > |t|       Lower       Upper
+     ---------  --------------------  --------  -----------  ----------  --------  --------  ----------  ----------
+     Intercept  Intercept                    1   2759.17103   838.26379      3.29    0.0017  1081.80907  4436.53300
+     employ     numero di dipendenti         1     12.30561   179.60512      0.07    0.9456  -347.08339   371.69462
+     employ2                                 1     -0.73011     8.88056     -0.08    0.9348   -18.50007    17.03985
+     employ3                                 1      0.02458     0.14340      0.17    0.8645    -0.26236     0.31153
+     employ4                                 1  -0.00016524  0.00068617     -0.24    0.8105    -0.00154     0.00121
+
+                                                   The REG Procedure
+                                                     Model: Quintic                                                     
+                                     Dependent Variable: assets attivo in bilancio                                      
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   5   52639127  10527825      1.40    0.2378
+                           Error                  58  436103096   7519019                    
+                           Corrected Total        63  488742224                              
+
+                               Root MSE          2742.08295    R-Square            0.1077
+                               Dependent Mean    2997.43750    Adj R-Sq            0.0308
+                               Coeff Var           91.48090
+
+                                                  Parameter Estimates                                             
+
+                                                                                            95% Confidence Limits
+                                                 Parameter    Standard                                            
+     Variable   Label                       DF    Estimate       Error   t Value  Pr > |t|       Lower       Upper
+     ---------  --------------------  --------  ----------  ----------  --------  --------  ----------  ----------
+     Intercept  Intercept                    1  1229.80225  1046.63644      1.18    0.2448  -865.26820  3324.87271
+     employ     numero di dipendenti         1   648.34228   325.98358      1.99    0.0514    -4.18476  1300.86931
+     employ2                                 1   -54.52206    24.87072     -2.19    0.0324  -104.30621    -4.73791
+     employ3                                 1     1.60852     0.70125      2.29    0.0254     0.20482     3.01222
+     employ4                                 1    -0.01873     0.00808     -2.32    0.0241    -0.03491    -0.00255
+     employ5                                 1  0.00007306  0.00003171      2.30    0.0248  0.00000959  0.00013653
+
+                                             Variabile categoriale 'sector'
+                                         Distribuzione di frequenze e bar chart
+
+                                                   The FREQ Procedure
+
+                                                  settore di mercato
+
+                                        sector            Frequency     Percent
+                                        ---------------------------------------
+                                        Communication            1        1.56
+                                        Energy                  13       20.31
+                                        Finance                 14       21.88
+                                        HiTech                   4        6.25
+                                        Manufacturing            8       12.50
+                                        Medical                  4        6.25
+                                        Other                    6        9.38
+                                        Retail                   8       12.50
+                                        Transportation           6        9.38
+                                             Variabile categoriale 'sector'
+                                         Distribuzione di frequenze e bar chart
+
+                                                   The FREQ Procedure
+
+                                                  settore di mercato
+
+                                        sector            Frequency     Percent
+                                        ---------------------------------------
+                                        Communication            1        1.56
+                                        Energy                  13       20.31
+                                        Finance                 14       21.88
+                                        HiTech                   4        6.25
+                                        Manufacturing            8       12.50
+                                        Medical                  4        6.25
+                                        Other                    6        9.38
+                                        Retail                   8       12.50
+                                        Transportation           6        9.38
+                                             Variabile categoriale 'sector'
+                                               Variabili dummy di sector
+
+                                                 sett.       sett.       sett.       altri        sett.
+             company                           terziario    servizi    commercio    settori    finanziario
+
+             Apple Computer                        1           0           0           0            0
+             Continental Telecom                   1           0           0           0            0
+             Eg&G                                  1           0           0           0            0
+             NCR                                   1           0           0           0            0
+             Telex                                 1           0           0           0            0
+             AMR                                   0           1           0           0            0
+             Brooklyn Union Gas                    0           1           0           0            0
+             Central Illinois Public Servic        0           1           0           0            0
+             Cleveland Electric Illuminatin        0           1           0           0            0
+             Columbia Gas System                   0           1           0           0            0
+             Florida Progress                      0           1           0           0            0
+             Idaho Power                           0           1           0           0            0
+             IU International                      0           1           0           0            0
+             Kansas Power & Light                  0           1           0           0            0
+             Mesa Petroleum                        0           1           0           0            0
+             Montana Power                         0           1           0           0            0
+             Pan Am                                0           1           0           0            0
+             Peoples Energy                        0           1           0           0            0
+             Public Service Co of New Mexic        0           1           0           0            0
+             Republic Airlines                     0           1           0           0            0
+             San Diego Gas & Electric              0           1           0           0            0
+             TWA                                   0           1           0           0            0
+             Valero Energy                         0           1           0           0            0
+             Western Air Lines                     0           1           0           0            0
+             Armstrong World Industries            0           0           1           0            0
+             CBI Industries                        0           0           1           0            0
+             Dillard Department Stores             0           0           1           0            0
+             Fruehauf                              0           0           1           0            0
+             Giant Food                            0           0           1           0            0
+             Great A&P Tea                         0           0           1           0            0
+             Halliburton                           0           0           1           0            0
+             May Department Stores                 0           0           1           0            0
+             Owens-Corning Fiberglas               0           0           1           0            0
+             PPG Industries                        0           0           1           0            0
+             Stop & Shop Cos                       0           0           1           0            0
+             Supermarkets General                  0           0           1           0            0
+             Textron                               0           0           1           0            0
+             Turner                                0           0           1           0            0
+             Wickes Cos                            0           0           1           0            0
+             FW Woolworth                          0           0           1           0            0
+             American Savings Bank FSB             0           0           0           0            1
+             Bank South                            0           0           0           0            1
+             H&R Block                             0           0           0           0            1
+             California First Bank                 0           0           0           0            1
+             Dreyfus                               0           0           0           0            1
+             First American                        0           0           0           0            1
+             First Empire State                    0           0           0           0            1
+             First Tennessee National              0           0           0           0            1
+             Marine Corp                           0           0           0           0            1
+             National City                         0           0           0           0            1
+             Norstar Bancorp                       0           0           0           0            1
+             Southeast Banking                     0           0           0           0            1
+             Sovran Financial                      0           0           0           0            1
+             United Financial Group                0           0           0           0            1
+             Air Products                          0           0           0           1            0
+             Bally Manufacturing                   0           0           0           1            0
+             Community Psychiatric Centers         0           0           0           1            0
+             Crown Cork & Seal                     0           0           0           1            0
+             Ex-Cell-O                             0           0           0           1            0
+             Hospital Corp of America              0           0           0           1            0
+             Liz Claiborne                         0           0           0           1            0
+             AH Robins                             0           0           0           1            0
+             Shared Medical Systems                0           0           0           1            0
+             Warner Communications                 0           0           0           1            0
+

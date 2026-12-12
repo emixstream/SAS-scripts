@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_multilevel_mixed",
+  "source_file": "sas/Modello Multilevel/4a_Esercitazione - Modello Multilevel/SAS - Multilevel/01_Codice/07_Modelli_MULTILEVEL.sas",
+  "source_blob_sha": "e9008f25a68f12a08c0754f5d75d01b28d6e2a7b",
+  "source_commit": "ca2aaeccc67f36249d3b2159f93d48485ad2f85b",
+  "notes": "First 188 lines: labels, PROC PRINT/FREQ/MEANS/CORR/SORT/BOXPLOT, the one-way PROC MIXED and the empty random-intercept PROC MIXED. nlschools is the first 88 of 2287 rows (seven classes) of 02_Dati/nlschools.sas7bdat, written out as a DATA step in autoexec.sas; LIBNAME line commented out; text converted from latin1 to UTF-8."
+}
