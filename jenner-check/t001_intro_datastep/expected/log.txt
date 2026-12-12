@@ -1,0 +1,437 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* plain-text listing, no date/page stamps, so the captured output is repeatable */
+4          options nodate nonumber;
+5
+6
+7          /*********************************************************************/
+8          /*-------------- BREVE INTRODUZIONE AL SISTEMA SAS ------------------*/
+9          /*********************************************************************/
+10         /*SAS: Statistical Analysis System*/
+11
+12         /***********  SAS 9.4 **********/
+13
+14         /*
+15         ++ Testo di riferimento per il software SAS: Manuale SAS/STAT:
+16         http://support.sas.com/documentation/onlinedoc/stat/index.html#stat121
+17         http://support.sas.com/documentation/cdl/en/statug/66103/HTML/default/viewer.htm#titlepage.htm
+18         http://support.sas.com/documentation/cdl/en/statug/66103/PDF/default/statug.pdf
+19
+20         ++ Altri manuali sono disponibili alla pagina:
+21         http://support.sas.com/documentation/94/index.html
+22         */
+23
+24         /********* PER LE ALTRE VERSIONI DI SAS ******************/
+25
+26         /***********  SAS 9.3 **********/
+27
+28         /*
+29          Testo di riferimento per il software SAS: Manuale SAS/STAT vs. 9.3
+30         http://support.sas.com/documentation/onlinedoc/stat/index.html#stat93
+31
+32         Altri manuali sono disponibili alla pagina:
+33         http://support.sas.com/documentation/93/index.html
+34         */
+35
+36         /*** WHAT'S NEW IN SAS 9.3:
+37         In SAS 9.3, output in the SAS windowing environment is created by default in HTML.
+38         In addition, ODS Graphics is enabled by default.
+39         ***/
+40
+41         /***********  SAS 9.2 **********/
+42         /*
+43          Testo di riferimento per il software SAS: Manuale SAS/STAT
+44         http://support.sas.com/documentation/cdl/en/statug/63033/PDF/default/statug.pdf
+45
+46         Altri manuali sono disponibili alla pagina:
+47         http://support.sas.com/documentation/onlinedoc/bookshelf/92/
+48         */
+49
+50
+51         /*********************************************************************/
+52         /*E' necessario definire la LIBRERIA di lavoro,
+53         ossia la cartella che conterrà i datasets.*/
+54
+55
+56         /* LIBRERIA (o DIRECTORY) DI LAVORO: */
+57
+58         /*
+59         SAS memorizza i dati secondo due modalità: temporanea e permanente.
+60         I dati temporanei sono i dati creati durante una sessione di lavoro, che non essendo
+61         espressamente salvati dall'utente vengono persi alla chiusura della sessione stessa.
+62         Di default SAS li memorizza 'temporaneamente' nella libreria WORK, ma alla chiusura del
+63         programma questi dati vengono cancellati.
+64         Per creare dati permanenti, ossia dati che rimarranno archiviati alla chiusura del
+65         programma, è necessario che l'utente crei una libreria di lavoro.
+66         */
+67
+68         /*PER CREARE UNA LIBRERIA DI LAVORO SI MANDA IN ESECUZIONE LA SINTASSI:*/
+69
+70         /*Modificare inserendo il percorso opportuno:*/
+71
+72         /* LIBNAME User 'working-directory'; run; */
+73
+74
+75         /*Ad esempio:*/
+76
+77         /* LIBNAME User 'C:\IntroSAS'; run; */
+78
+79
+80         /*'User' è il nome dato alla libreria di lavoro.*/
+81
+82
+83         /* PRINCIPALI FORMATI PER LA VISUALIZZAZIONE DELL'OUTPUT:
+84         1) formato 'listato' (formato testo);
+85         2) formato 'html';
+86         3) formato 'rtf' (formato di Word).
+87
+88         Il formato 'html' è il formato di default della versione 9.3;
+89         il formato 'listato' è il formato di default delle precedenti versioni di SAS.
+90         Per attivare il formato in html e sopprimere il formato listato nelle precedenti
+91         versioni di SAS:
+92         */
+93
+94         /* ods listing close; */
+95         /* ods html; */
+96
+97         /*Mandando in esecuzione le istruzioni di cui sopra compare
+98         nel file log l'avviso:
+99
+100        NOTA: Scrittura body file HTML: sashtml.htm
+101
+102        Ciò significa che SAS crea automaticamente un file nominato
+103        'sashtml.htm' in una directory dell'hard disk predefinita
+104        durante l'installazione del programma.
+105        */
+106
+107        /* N.B.: Se non si hanno pieni diritti di accesso su tutto l'hard disk
+108        (come nel caso dei PC dei laboratori) è necessario utilizzare
+109        una procedura alternativa per visualizzare l'output nel formato
+110        desiderato. Si tratta di attivare dalla barra degli strumenti superiore
+111        con il percorso:
+112
+113        Strumenti => Opzioni => Preferenze
+114
+115        una finestra di dialogo.
+116        Si seleziona quindi la parte "Risultati".
+117        In essa è già attivata l'opzione "Crea listato"
+118        (come detto, è l'opzione di default, che risulta
+119        pertanto già selezionata).
+120        Per richiedere l'attivazione del formato 'html'
+121        basta selezionare l'opzione: 'Crea HTML'.
+122        Quindi, se si attiva anche l'opzione:
+123        'Utilizza la cartella WORK', è necessario disattivarla
+124        (altrimenti il file html andrebbe perduto alla chiusura
+125        del programma, poiché sarebbe trattato come file temporaneo).
+126        Disattivando l'opzione di cui sopra, si attiva la parte
+127        a fianco a 'Cartella'. In essa si inserirà
+128        il percorso che porta alla directory di lavoro
+129        definita con il comando 'LIBNAME'.
+130
+131        In ultimo, per avere esclusivamente la visualizzazione
+132        dell'output in html, conviene deselezionare l'opzione
+133        'Crea listato'.
+134        */
+135
+136        /*----------------DUE PASSI PRINCIPALI DELLA PROGRAMMAZIONE IN SAS -----------------|
+137        | 1) DATA STEP: è la fase vera e propria di inserimento dei dati, di gestione       |
+138        |               e di eventuale trasformazione dei dati stessi                       |
+139        |               (ad es., la costruzione di nuove variabili).                        |
+140        | 2) PROC STEP: è la fase successiva di elaborazione e di analisi dei dati.         |
+141        |----------------------------------------------------------------------------------*/
+142
+143
+144        /*------------------INSERIMENTO DEI DATI IN SAS -----------------|
+145        | Definizione del DATA STEP, che costituisce il primo passo      |
+146        | fondamentale per eseguire le analisi in SAS.                   |
+147        |---------------------------------------------------------------*/
+148
+149
+150        /*----------------------------------------------------------------*/
+151        /* 1. E' possibile scrivere i dati direttamente nel Program Editor*/
+152        /*----------------------------------------------------------------*/
+153
+154        /*Struttura principale della SINTASSI per definire un DATA STEP*/
+155
+156        /*
+157        data 'nome-matrice-di-dati';
+158        input 'nome+tipologia-variabili';
+159        datalines; (oppure il comando 'cards;')
+160        'scrivere i records con i dati'
+161        ;
+162        */
+163
+164        /*
+165        ESEMPIO 1: Inseriamo i dati della matrice 'Test', le cui informazioni
+166        sono tutte numeriche.
+167        */
+168
+169        data test;	/*nome della matrice di dati*/
+170        input id x y; /*nome delle variabili; la tipologia del dato è numerica, quindi non dobbiamo specificare altro!*/
+171        cards;
+177        ;
+178        run;
+
+NOTE: The data set WORK.TEST has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179
+180        /*
+181        I dati sono stati caricati nella libreria di lavoro 'User'.
+182        E' possibile vedere i dati nel VIEWTABLE (cliccando sopra il nome del
+183        file di SAS 'Test.sas').
+184        Nella finestra di output non si vede ancora niente.
+185        Per visualizzare i dati, si può chiedere al SAS una stampa,
+186        con la procedura 'PROC PRINT'. Questo è un esempio del secondo
+187        passo fondamentale in SAS, il PROC STEP. In questa fase
+188        è possibile eseguire tutte le analisi di interesse.
+189        */
+190
+191        title 'Esempio1: matrice test'; /*Con 'title' si inserisce un titolo nell'output*/
+192        proc print data=test;
+193        run;
+
+NOTE: There were 5 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+194
+195        /*Per stampare il contenuto informativo della matrice 'test'
+196        si può usare 'PROC CONTENTS'*/
+197
+198        proc contents data=test;
+199        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201        /*
+202        ESEMPIO 2: Inseriamo le informazioni della matrice di dati 'individui'*/
+203        /*Ora dobbiamo specificare l'inserimento di due colonne (NOME e SESSO)
+204        che sono date in formato stringa. Usiamo quindi il comando '$' dopo il nome
+205        della variabile.
+206        Per indicare la presenza di un dato mancante, inseriamo un punto.
+207        */
+208        data individui;
+209        input NOME $ SESSO $ ETA ALTEZZA PESO;
+210        datalines;
+229        ;
+230        run;
+
+NOTE: The data set WORK.INDIVIDUI has 18 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+231
+232        title 'Esempio2: Matrice di dati individui';
+233        proc contents data=individui;
+234        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+235
+236        proc print data=individui;
+237        run;
+
+NOTE: There were 18 observations read from the data set WORK.INDIVIDUI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+238
+239        /*E' possibile stampare anche solo un sottoinsieme delle colonne*/
+240
+241        proc print data=individui;
+242        var NOME SESSO ETA;
+243        run;
+
+NOTE: There were 18 observations read from the data set WORK.INDIVIDUI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244
+245        /*
+246        Un altro esempio di procedura di analisi è: PROC FREQ,
+247        mediante la quale si possono costruire le distribuzioni di frequenze.
+248        */
+249
+250        /*SINTASSI ESSENZIALE di PROC FREQ*/
+251        /*
+252        PROC FREQ < options > ;
+253        OUTPUT < OUT=SAS-data-set > options ;
+254        TABLES requests < / options > ; NOPERCENT
+255        WEIGHT variable < / option > ;
+256        */
+257
+258        /*---------------------------------------------------------|
+259        |N.B.: PER CONOSCERE LA SINTASSI DELLE 'PROC' IMPLEMENTATE |
+260        |IN SAS SI PUO' ATTIVARE L'HELP ON-LINE. Dalla barra degli |
+261        | strumenti superiore si segue il percorso:                |
+262        | ? => Guida e documentazione SAS                          |
+263        |---------------------------------------------------------*/
+264
+265        /* Esempio: distribuzione di frequenze di 'SESSO' */
+266
+267        proc freq data=individui;
+268        tables SESSO;
+269        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+270
+271        /* Esempio: distribuzione di frequenze di 'SESSO' senza percentuali. */
+272        proc freq data=individui;
+273        tables SESSO / nopercent;
+274        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+275
+276        /* Esempio: distribuzione di frequenze di 'SESSO' e 'ETA' */
+277        proc freq data=individui;
+278        tables SESSO ETA;
+279        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+280
+281
+282        /* Esempio: distribuzione bivariata di 'SESSO' e 'ETA'
+283        (ossia, costruzione di una tabella a doppia entrata)*/
+284        proc freq data=individui;
+285        tables SESSO*ETA;
+286        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+287
+288        proc freq data=individui;
+289        tables SESSO*ETA / nopercent;
+290        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+291        title; /*per eliminare da qui in poi dall'output il titolo precedentemente specificato*/
+292
+293        /*
+294        ESEMPIO 3: Inserimento di dati tabellari, ossia di dati con struttura aggregata
+295        entro modalità o combinazioni di modalità delle variabili.
+296        Non tutti i dati sono organizzati necessariamente in una matrice di dati.
+297        E' possibile scrivere nell'Editor anche i dati organizzati in tabelle
+298        a entrata multipla. Nelle celle della tabella non sono riportati i
+299        valori di variabili, ma le frequenze congiunte.
+300        Per l'inserimento in SAS è necessario scrivere la struttura tabellare
+301        riportando tutte le combinazioni di modalità che si ottengono incrociando
+302        le variabili e aggiungendo in una colonna a parte le frequenze congiunte
+303        che corrispondono alle varie combinazioni di modalità.
+304        */
+305        data cas_con;
+306        input stato $ espos $ count; /*nome delle 2 variabili + colonna per le frequenze congiunte 'count'*/
+307        cards;
+312           ;
+313        run;
+
+NOTE: The data set WORK.CAS_CON has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+314
+315
+316        /*
+317        La PROC PRINT però non consente di visualizzare i risultati
+318        nel formato tabellare.
+319        */
+320        title 'Esempio3: Tabella a doppia entrata';
+321        proc print data=cas_con;
+322        run;
+
+NOTE: There were 4 observations read from the data set WORK.CAS_CON.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+323
+324        /*
+325        Piuttosto dobbiamo usare 'PROC FREQ' per ricostruire
+326        la struttura tabellare.
+327        */
+328
+329        proc freq data=cas_con;
+330           tables stato*espos; /*richiediamo la costruzione di una tabella a doppia entrata*/
+331           weight count;	/*indichiamo che entro ciascuna cella vi saranno le freq. congiunte*/
+332        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+333
+334
+335        /*
+336        ALTRO METODO PER SCRIVERI I DATI: Nell'impostazione data fino a qui
+337        il SAS riconosceva automaticamente i records poiché li abbiamo scritti
+338        su righe distinte. E' possibile però scrivere più records di seguito.
+339        Basta infatti inserire in 'input', dopo il nome di tutte le colonne,
+340        il comando '@@'. SAS interpreta infatti questo comando come la fine
+341        di un record.
+342        */
+343
+344        /*ESEMPIO 4: Inseriamo le informazioni della matrice di dati 'individui',
+345        ma senza scrivere i records su righe separate*/
+346
+347        data individui2;
+348        input NOME $ SESSO $ ETA ALTEZZA PESO @@;
+349        datalines;
+356        ;
+357        run;
+
+NOTE: The data set WORK.INDIVIDUI2 has 18 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+358
+359        title 'Esempio4: Matrice di dati individui2';
+360        proc print;
+361        run;
+
+NOTE: There were 18 observations read from the data set WORK.INDIVIDUI2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+362
+363        /*Abbiamo omesso 'data=individui2'. Infatti, SAS mantiene in memoria l'ultimo
+364        dataset caricato. Quindi, se la PROC che si usa è relativa proprio a quell'ultimo
+365        dataset, si può omettere il nome dei dati.*/
+366

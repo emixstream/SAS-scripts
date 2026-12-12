@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_sure_grunfeld_ols",
+  "source_file": "sas/Modelli Multivariati SURE/SAS 02 - Modelli Sure/06_Modelli SURE.sas",
+  "source_blob_sha": "74ee7fa659194146fa7db85ec84660100e8869a6",
+  "source_commit": "ca2aaeccc67f36249d3b2159f93d48485ad2f85b",
+  "notes": "First 150 lines: the inline Grunfeld DATA step, PROC PRINT, PROC CORR and the OLS PROC SYSLIN step. LIBNAME line to a local path commented out; text converted from latin1 to UTF-8."
+}

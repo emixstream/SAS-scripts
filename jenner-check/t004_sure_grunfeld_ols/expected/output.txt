@@ -1,0 +1,130 @@
+                                                     Grunfeld data
+
+                                          Value of     Capital                     Value of     Capital
+                            Gross       Outstanding     Stock        Gross       Outstanding     Stock
+                         Investment,       Shares      Lagged,    Investment,       Shares      Lagged,
+                 year         GE         Lagged, GE       GE           WH         Lagged, WH       WH
+
+                 1935        33.1          1170.6        97.8        12.93          191.5          1.8
+                 1936        45.0          2015.8       104.4        25.90          516.0          0.8
+                 1937        77.2          2803.3       118.0        35.05          729.0          7.4
+                 1938        44.6          2039.7       156.2        22.89          560.4         18.1
+                 1939        48.1          2256.2       172.6        18.84          519.9         23.5
+
+                                                     Grunfeld data
+
+                                                   The CORR Procedure
+
+                            6  Variables:  ge_i     ge_f     ge_c     wh_i     wh_f     wh_c
+
+
+                                                   Simple Statistics
+
+ Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+ ge_i            20   102.29000    48.58450        2046    33.10000   189.60000  Gross Investment, GE
+ ge_f            20  1941.32500   413.84329       38827  1170.60000  2803.30000  Value of Outstanding Shares Lagged, GE
+ ge_c            20   400.16000   250.61885        8003    97.80000   888.90000  Capital Stock Lagged, GE
+ wh_i            20    42.89150    19.11019   857.83000    12.93000    90.08000  Gross Investment, WH
+ wh_f            20   670.91000   222.39193       13418   191.50000  1193.50000  Value of Outstanding Shares Lagged, WH
+ wh_c            20    85.64000    62.26494        1713     0.80000   213.50000  Capital Stock Lagged, WH
+
+
+                                        Pearson Correlation Coefficients, N = 20
+
+                                                         ge_i          ge_f          ge_c          wh_i          wh_f
+
+   ge_i  Gross Investment, GE                         1.00000       0.31869       0.80924       0.91392       0.77470
+   ge_f  Value of Outstanding Shares Lagged, GE       0.31869       1.00000       0.11824       0.36054       0.68521
+   ge_c  Capital Stock Lagged, GE                     0.80924       0.11824       1.00000       0.76800       0.74049
+   wh_i  Gross Investment, WH                         0.91392       0.36054       0.76800       1.00000       0.83884
+   wh_f  Value of Outstanding Shares Lagged, WH       0.77470       0.68521       0.74049       0.83884       1.00000
+   wh_c  Capital Stock Lagged, WH                     0.80494       0.09159       0.97436       0.75760       0.74165
+
+
+                                                                                     wh_c
+
+                               ge_i  Gross Investment, GE                         0.80494
+                               ge_f  Value of Outstanding Shares Lagged, GE       0.09159
+                               ge_c  Capital Stock Lagged, GE                     0.97436
+                               wh_i  Gross Investment, WH                         0.75760
+                               wh_f  Value of Outstanding Shares Lagged, WH       0.74165
+                               wh_c  Capital Stock Lagged, WH                     1.00000
+                                                     OLS estimation
+
+
+                                                  The SYSLIN Procedure
+
+                  OLS Estimation
+
+                    Descriptive Statistics
+
+  Variable          N         Mean      Std Dev      Minimum      Maximum
+  ----------  -------  -----------  -----------  -----------  -----------
+  ge_c             20     400.1600     250.6188      97.8000     888.9000
+  ge_f             20    1941.3250     413.8433    1170.6000    2803.3000
+  ge_i             20     102.2900      48.5845      33.1000     189.6000
+  wh_c             20      85.6400      62.2649       0.8000     213.5000
+  wh_f             20     670.9100     222.3919     191.5000    1193.5000
+  wh_i             20      42.8915      19.1102      12.9300      90.0800
+
+  Model ge Dependent Variable: Gross Investment, GE
+
+                      Analysis of Variance
+
+                                    Sum of            Mean
+  Source                DF         Squares          Square    F Value    Pr > F
+  -----------------  -----  --------------  --------------  ---------  --------
+  Model                  2      31632.0302      15816.0151      20.34    <.0001
+  Error                 17      13216.5878        777.4463
+  Corrected Total       19      44848.6180
+
+  Number of Observations                       20
+  SSE                                  13216.5878
+  MSE                                  777.446339
+  Root MSE                              27.882725
+  Dependent Mean                       102.290000
+  Coeff Var                             27.258505
+  R-Square                                 0.7053
+  Adj R-Sq                                 0.6706
+  Durbin-Watson                            1.0721
+
+                      Parameter Estimates
+
+                                   Standard                            Standardized
+  Variable     DF     Estimate        Error    t Value    Pr > |t|        Estimate
+  ----------  ---  ------------  ----------  ---------  ----------  ------------
+  Intercept      1     -9.956306   31.374249      -0.32      0.7548      0.000000
+  ge_f           1      0.026551    0.015566       1.71      0.1063      0.226163
+  ge_c           1      0.151694    0.025704       5.90      <.0001      0.782499
+
+  Model westing Dependent Variable: Gross Investment, WH
+
+                      Analysis of Variance
+
+                                    Sum of            Mean
+  Source                DF         Squares          Square    F Value    Pr > F
+  -----------------  -----  --------------  --------------  ---------  --------
+  Model                  2       5165.5529       2582.7765      24.76    <.0001
+  Error                 17       1773.2339        104.3079
+  Corrected Total       19       6938.7869
+
+  Number of Observations                       20
+  SSE                                   1773.2339
+  MSE                                  104.307878
+  Root MSE                              10.213123
+  Dependent Mean                        42.891500
+  Coeff Var                             23.811531
+  R-Square                                 0.7444
+  Adj R-Sq                                 0.7144
+  Durbin-Watson                            1.4130
+
+                      Parameter Estimates
+
+                                   Standard                            Standardized
+  Variable     DF     Estimate        Error    t Value    Pr > |t|        Estimate
+  ----------  ---  ------------  ----------  ---------  ----------  ------------
+  Intercept      1     -0.509390    8.015289      -0.06      0.9501      0.000000
+  wh_f           1      0.052894    0.015707       3.37      0.0037      0.615547
+  wh_c           1      0.092406    0.056099       1.65      0.1179      0.301079
+

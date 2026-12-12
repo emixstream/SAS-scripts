@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-12T16:26:13Z",
+  "_captured_run_id": "r_a9ab6bfa72e045fc8f445853eea89d65",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.GRUNFELD has 20 observations and 7 variables.",
+    "NOTE: There were 5 observations read from the data set WORK.GRUNFELD.",
+    "NOTE: The data set WORK.OLSGRUN_RESID has 20 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

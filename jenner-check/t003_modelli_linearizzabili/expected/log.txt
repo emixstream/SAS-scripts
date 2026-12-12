@@ -1,0 +1,627 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* plain-text listing, no date/page stamps, so the captured output is repeatable */
+4          options nodate nonumber;
+5
+6          /* companies: the 64 rows of 02_Dataset/companies.sas7bdat, written out as a DATA step */
+7          data companies;
+8            infile datalines dsd truncover;
+9            length company $ 30 sector $ 20;
+10           input company $ assets sales mark_val profits cash employ sector $ macrosector dum_terz dum_serv dum_comm dum_fin dum_other;
+11         datalines;
+76         ;
+77         run;
+
+NOTE: The data set WORK.COMPANIES has 64 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         /************************************************************************/
+80         /************************** MODELLI LINEARIZZABILI **********************/
+81         /************************************************************************/
+82
+83         /***********  SAS 9.4 **********/
+84
+85         /*
+86         ++ Testo di riferimento per il software SAS: Manuale SAS/STAT:
+87         http://support.sas.com/documentation/onlinedoc/stat/index.html#stat121
+88         http://support.sas.com/documentation/cdl/en/statug/66103/HTML/default/viewer.htm#titlepage.htm
+89         http://support.sas.com/documentation/cdl/en/statug/66103/PDF/default/statug.pdf
+90
+91         ++ Altri manuali sono disponibili alla pagina:
+92         http://support.sas.com/documentation/94/index.html
+93         */
+94
+95
+96         /* DIRECTORY DI LAVORO: */
+97         /*Modificare inserendo il percorso opportuno:*/
+98
+99         /* LIBNAME User 'C:\Users\daniele.riggi\Desktop\Corso Bicocca Vittadini\07_Esercitazioni Vitta\2a_Esercitazione - Modelli Generalizzati\SAS\02_Dataset'; run; */
+100
+101
+102        /*APRIRE LA VISUALIZZAZIONE DELL'OUTPUT IN HTML*/
+103
+104
+105        *--------------------------------------------------------*
+106        /******************* MODELLI LINEARIZZABILI *************/
+107        *--------------------------------------------------------*;
+108
+109          /* Matrice di dati 'companies'*/
+110
+111        /*------------------------------------ COMPANIES ---------------------------------------*
+112        |Matrice di dati che contiene alcune informazioni riguardanti 64 compagnie 		        |
+113        |che compaiono nella top 500 redatta da Forbes per lanno 1986.				            |
+114        |Le variabili presenti nel dataset sono le seguenti:					                |
+115        |assets  = attivo in bilancio (milioni di dollari);					                    |
+116        |sales = fatturato relativo alle vendite (milioni di dollari);			                |
+117        |mark_val = valore di mercato della compagnia (milioni di dollari);			            |
+118        |profits = profitto (milioni di dollari);						                        |
+119        |cash = flusso di cassa (milioni di dollari);						                    |
+120        |employ = numero complessivo di dipendenti (migliaia);					                |
+121        |sector = settore di mercato in cui opera la compagnia: Communication; Energy; Finance; |
+122        |		 HiTech; Manufacturing; Medical; Retail; Transportation; Other.		            |
+123        *---------------------------------------------------------------------------------------*/
+124
+125
+126        /*Riassegnazione di etichette alle modalita' di macrosector:*/
+127        proc format;
+128              value macroname
+129                 1='sett. terziario'
+130                 2='sett. servizi'
+131                 3='sett. commercio'
+132                 4='sett. finanziario'
+133                 5='altri settori';
+134        run;
+NOTE: Format MACRONAME has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135
+136        data companies;
+137        set companies;
+138        format macrosector macroname.;
+139        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+140
+141
+142        title 'Companies: Matrice dei grafici a dispersione';
+143        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+144        proc corr data=companies plots=matrix(histogram nvar=all);
+145        var mark_val assets sales profits cash employ;
+146        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.59 seconds
+      cpu time            0.57 seconds
+      
+
+147        ods graphics off;
+NOTE: ODS Graphics is OFF.
+148
+149        /*Diagnostiche su alcuni modelli lineari che descrivono "mark_val" in funzione
+150          di alcune variabili esplicative quantitative*/
+151
+152        title 'Companies: quattro modelli lineari semplici di interesse';
+153        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+154           proc reg data=companies simple corr plots(only label)=(diagnostics FitPlot(NOCLI));
+155           mod1_profits:  model  mark_val=profits / clb spec dwprob;
+156           mod2_sales:    model  mark_val=sales   / clb spec dwprob;
+157           mod3_employ:   model  mark_val=employ  / clb spec dwprob;
+158           mod4_assets:   model  mark_val=assets  / clb spec dwprob;
+159          run;
+160        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+161        ods graphics off;
+NOTE: ODS Graphics is OFF.
+162
+163        /*************************************************/
+164        /* MODELLO 1: REGRESSIONE DI MARK_VAL SU PROFITS */
+165        /*************************************************/
+166
+167        title 'Modello mark_val con profits';
+168        proc sgplot data=companies noautolegend;
+169          reg x=profits y=mark_val / MARKERATTRS=(symbol=CircleFilled color=red) LINEATTRS=(THICKNESS=.5mm color=black);
+170          inset "Retta di regressione OLS:" "mark_val=543.58459 + 5.73352 profits" "R(*ESC*){sup '2'} = 0.4881"/ border;
+171        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+172
+173
+174        /*ALTRI MODELLI POSSIBILI PER INTERPRETARE MARK_VAL IN FUNZIONE DI PROFITS: MODELLI DI REGRESSIONE POLINOMIALI*/
+175
+176        /*Costruzione delle variabili profits^2, profits^3, profits^4, profits^5*/
+177        data companies;
+178        set companies;
+179        profits2 = profits**2;
+180        profits3 = profits**3;
+181        profits4 = profits**4;
+182        profits5 = profits**5;
+183        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+184
+185        title 'mark_val vs. profits: Polinomi di regressione fino al 5° grado';
+186        proc reg data=companies;
+187            Linear:     model mark_val=profits;
+188            Quadratic:  model mark_val=profits profits2;
+189        	Cubic:      model mark_val=profits profits2 profits3;
+190            Quartic:    model mark_val=profits profits2 profits3 profits4;
+191            Quintic:    model mark_val=profits profits2 profits3 profits4 profits5;
+192        	run;
+193        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+194
+195        /*Dall'analisi dei test t di Student si preferisce il modello quadratico*/
+196
+197        /*Adattamento dei polinomi di regressione fino al 4° grado*/
+198        title 'mark_val vs. profits: Polinomi di regressione fino al 4° grado';
+199        proc sgplot data=companies;
+200          reg x=profits y=mark_val / LINEATTRS=(THICKNESS=.75mm color=black) name="lin" legendlabel="Linear Regression";
+201          reg x=profits y=mark_val / DEGREE=2 LINEATTRS=(THICKNESS=.75mm color=red)
+202                name="quadr" legendlabel="Quadratic Regression";
+203          reg x=profits y=mark_val / DEGREE=3 LINEATTRS=(THICKNESS=.75mm color=darkgreen)
+204                name="cub" legendlabel="Cubic Regression";
+205          reg x=profits y=mark_val / DEGREE=4 LINEATTRS=(THICKNESS=.75mm color=blue)
+206                name="quart" legendlabel="Quartic Regression";
+207          keylegend "lin" "quadr" "cub" "quart";
+208        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+209        title;
+210
+211
+212        title 'mark_val vs. profits: Polinomio di 2° grado';
+213        proc sgplot data=companies;
+214          reg x=profits y=mark_val / DEGREE=2 LINEATTRS=(THICKNESS=.75mm color=red)
+215                name="quadr" legendlabel="Quadratic Regression";
+216          inset "Parabola di regressione OLS:" "mark_val=537.04794 + 2.45125 profits + 0.01640 profits(*ESC*){sup '2'}"
+217                "R(*ESC*){sup '2'} = 0.6224"/ border;
+218          keylegend "quadr";
+219        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+220        title;
+221
+222
+223
+224        /********** MODELLI LINEARIZZABILI ***************/
+225        /*Consideriamo tre diversi modelli linearizzabili che coinvolgono la trasformazione del logaritmo naturale
+226          o sulla variabile indipendente, o sulla variabile dipendente, o su entrambe le variabili:
+227          1. Modello lineare-log: Y = beta0 + beta1*ln(X) + epsilon
+228          2. Modello log-lineare: ln(Y) = beta0 + beta1*X + epsilon
+229             In questo caso, una volta stimati i parametri del modello lineare sara' necessario considerare
+230             la trasformazione inversa della variabile Y da cui si ottiene il modello moltiplicativo:
+231
+232             Y = exp(beta0 + beta1*X + epsilon) = exp(beta0)* exp(beta1*X)* exp(epsilon)
+233
+234          3. Modello log-log-lineare: ln(Y) = beta0 + beta1*ln(X) + epsilon,
+235             che ha quale modello moltiplicativo:
+236
+237             Y = exp(beta0 + beta1*ln(X) + epsilon) = exp(beta0)* X^beta1 * exp(epsilon)
+238        */
+239
+240        /*Trasformazione del logaritmo naturale delle variabili mark_val e profits*/
+241        data companies;
+242        set companies;
+243        lnprof = log(profits);
+244        lnmark = log(mark_val);
+245        label lnprof='ln(profitto)'
+246              lnmark='ln(valore di mercato)';
+247        run;
+NOTE: Invalid argument to function LOG(-93.8) at line 243 column 10.
+company=Columbia Gas System sector=Energy assets=5835 sales=4053 mark_val=1601 profits=-93.8 cash=173.8 employ=10.8
+macrosector=sett. servizi dum_terz=0 dum_serv=1 dum_comm=0 dum_fin=0 dum_other=0 profits2=8798.44 profits3=-825293.672
+profits4=77412546.434 profits5=-7261296855 lnprof=. lnmark=7.378383713 _ERROR_=1 _N_=10
+NOTE: Invalid argument to function LOG(-173.5) at line 243 column 10.
+company=IU International sector=Transportation assets=999 sales=1878 mark_val=393 profits=-173.5 cash=-108.1 employ=23.3
+macrosector=sett. servizi dum_terz=0 dum_serv=1 dum_comm=0 dum_fin=0 dum_other=0 profits2=30102.25 profits3=-5222740.375
+profits4=906145455.06 profits5=-1.572162E11 lnprof=. lnmark=5.9738096119 _ERROR_=1 _N_=13
+NOTE: Invalid argument to function LOG(-208.4) at line 243 column 10.
+company=TWA sector=Transportation assets=2769 sales=3725 mark_val=663 profits=-208.4 cash=12.4 employ=29.1
+macrosector=sett. servizi dum_terz=0 dum_serv=1 dum_comm=0 dum_fin=0 dum_other=0 profits2=43430.56 profits3=-9050928.704
+profits4=1886213541.9 profits5=-3.930869E11 lnprof=. lnmark=6.4967749902 _ERROR_=1 _N_=22
+NOTE: Invalid argument to function LOG(-47) at line 243 column 10.
+company=CBI Industries sector=Manufacturing assets=1128 sales=1516 mark_val=430 profits=-47 cash=26.7 employ=13.2
+macrosector=sett. commercio dum_terz=0 dum_serv=0 dum_comm=1 dum_fin=0 dum_other=0 profits2=2209 profits3=-103823
+profits4=4879681 profits5=-229345007 lnprof=. lnmark=6.0637852087 _ERROR_=1 _N_=26
+NOTE: Invalid argument to function LOG(-3.1) at line 243 column 10.
+company=United Financial Group sector=Finance assets=4989 sales=518 mark_val=53 profits=-3.1 cash=-0.3 employ=0.8
+macrosector=sett. finanziario dum_terz=0 dum_serv=0 dum_comm=0 dum_fin=1 dum_other=0 profits2=9.61 profits3=-29.791
+profits4=92.3521 profits5=-286.29151 lnprof=. lnmark=3.9702919136 _ERROR_=1 _N_=54
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      5 at 243:10
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+248
+249        /*Funzioni matematiche principali: ABS (valore assoluto), EXP (esponenziale), LOG (logaritmo naturale)
+250          LOG10 (logaritmo in base 10), SQRT (radice quadrata) */
+251
+252        /* NOTA: Nel file log compaiono i seguenti messaggi:
+253        NOTE: Invalid argument to function LOG(-93.8) at line 302 column 10.
+254        ...
+255        NOTE: Invalid argument to function LOG(-3.1) at line 302 column 10.
+256
+257        NOTE: Mathematical operations could not be performed at the following places.
+258              The results of the operations have been set to missing values.
+259
+260        Il problema e' che 5 compagnie hanno profitti negativi. Quindi per queste la trasformazione logaritmica
+261        non e' definita. SAS automaticamente considera i valori di queste unita' come 'missing values'.
+262        */
+263
+264        /*---/*---/*---/*---/*---/*---*/
+265        /*--- MODELLO LINEARE-LOG ---*/
+266        /*---/*---/*---/*---/*---/*---*/
+267
+268        title 'mark_val vs. profits: Modello lineare-log';
+269        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+270        proc reg data=companies plots(only label)=(diagnostics FitPlot(NOCLI));
+271            Linear:    model mark_val=profits / clb spec dwprob;
+272            LinearLog: model mark_val=lnprof   / clb spec dwprob;
+273        	/*The OUTPUT statement refers to the most recent MODEL statement. */
+274        output out=companies predicted=yhat_linlog1;
+275        run;
+276        quit;
+NOTE: The data set WORK.COMPANIES has 64 observations and 21 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+277        ods graphics off;
+NOTE: ODS Graphics is OFF.
+278
+279        proc print data=companies(obs=5);
+280        var profits lnprof mark_val lnmark yhat_linlog1;
+281        id company;
+282        run;
+
+NOTE: There were 5 observations read from the data set WORK.COMPANIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+283
+284
+285        /*Osservazione1: nella prima tabella dell'output e' riportato:
+286          Number of Observations with Missing Values 5,
+287          ossia come gia' notato si sono generati 5 missing values a causa della
+288          trasformazione logaritmica applicata alla variabile profits.
+289        */
+290
+291        /*Osservazione2: poiche' ora mancano cinque compagnie, l'adattamento del modello lineare
+292          porta ovviamente a risultati diversi. In particolare, avendo tolto le compagnie
+293          dal profitto negativo, si osserva che l'adattemento del modello ai dati e' visibilmente
+294          migliorato.
+295        */
+296
+297        title2 'Compagnie con profitti negativi';
+298          proc print data=companies(where=(profits <= 0)) label;
+299           var profits lnprof mark_val lnmark;
+300           id company;
+301           run;
+
+NOTE: There were 5 observations read from the data set WORK.COMPANIES.
+      WHERE profits<=0;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+302        title2;
+303
+304        /*Poiche' il dataset e' cambiato conviene costruire di nuovo il modello di regressione quadratico*/
+305        title 'mark_val vs. profits: Modello lineare-log';
+306        proc reg data=companies(where=(profits>0));
+307            Quadratic: model mark_val=profits profits2 / clb;
+308        run;
+309        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+310
+311
+312        /*RAPPRESENTAZIONE GRAFICA CON PROC GPLOT*/
+313        title 'mark_val vs. profits: Modelli lineare, quadratico, lineare-log';
+314        title2 'Asse delle ascisse su scala di origine';
+315        symbol1 v=circle c=black I=none;
+316        symbol2 v=none c=black I=RL WIDTH=2; /*linear regression*/
+317        symbol3 v=none c=red I=RQ WIDTH=2; /*quadratic regression*/
+318        symbol4 v=none c=cyan I=splines WIDTH=2; /*linear-log model*/
+319
+320        legend1 label=none value=("companies" "Linear Regr." "Quadratic Regr." "Linear-log Regr.")
+321                position=(top left inside) frame across=2 offset=(,-1.5)
+322                mode=share;
+323
+324        proc gplot data=companies(where=(profits>0));
+325        plot mark_val*profits=1 mark_val*profits=2 mark_val*profits=3 yhat_linlog1*profits=4 /
+326                                         overlay legend=legend1;
+327        run;
+328        quit;
+NOTE: PROC GPLOT requires ODS GRAPHICS ON. No output generated.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+329        title2;
+330
+331
+332        /*Grafico con l'asse delle ascisse su scala logaritmica*/
+333        axis1 logbase=e
+334              logstyle=expand
+335              label=("ln(Profits)" );
+336
+337        title2 'Asse delle ascisse su scala logaritmica';
+338        proc gplot data=companies(where=(profits>0));
+339        plot mark_val*profits=1 mark_val*profits=2 mark_val*profits=3 yhat_linlog1*profits=4 /
+340                                         overlay legend=legend1 haxis=axis1;
+341        run;
+342        quit;
+NOTE: PROC GPLOT requires ODS GRAPHICS ON. No output generated.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+343
+344        goptions reset=(axis symbol legend);
+345
+346
+347        /*---/*---/*---/*---/*---/*---*/
+348        /*--- MODELLO LOG-LINEARE ---*/
+349        /*---/*---/*---/*---/*---/*---*/
+350
+351        title 'mark_val vs. profits: Modello log-lineare';
+352        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+353        proc reg data=companies plots(only label)=(diagnostics FitPlot(NOCLI));
+354            LogLinear: model lnmark=profits   / clb spec dwprob;
+355        output out=companies predicted=lnyhat_loglin1;
+356        run;
+357        quit;
+NOTE: The data set WORK.COMPANIES has 64 observations and 22 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+358        ods graphics off;
+NOTE: ODS Graphics is OFF.
+359
+360
+361        /*Determinazione della trasformazione inversa:
+362
+363        ln(y) = beta0 + beta1*x => y = exp(beta0)*exp(x*beta1)
+364        */
+365
+366        data companies;
+367        set companies;
+368        yhat_loglin1 = exp(lnyhat_loglin1);
+369        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+370
+371
+372        proc print data=companies(obs=5);
+373        var mark_val lnmark yhat_linlog1 yhat_loglin1;
+374        id company;
+375        run;
+
+NOTE: There were 5 observations read from the data set WORK.COMPANIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+376
+377
+378        /*RAPPRESENTAZIONE GRAFICA CON PROC GPLOT*/
+379        title 'mark_val vs. profits: Modelli lineare, quadratico, lineare-log, log-lineare';
+380        symbol1 v=circle c=black I=none;
+381        symbol2 v=none c=black I=RL WIDTH=2; /*linear regression*/
+382        symbol3 v=none c=red I=RQ WIDTH=2; /*quadratic regression*/
+383        symbol4 v=none c=cyan I=splines WIDTH=2; /*linear-log model*/
+384        symbol5 v=none c=green I=splines WIDTH=2; /*log-linear model*/
+385
+386        legend1 label=none value=("companies" "Linear Regr." "Quadratic Regr." "Linear-Log Regr." "Log-linear Regr.")
+387                position=(top left inside) frame across=2 offset=(,-1.5)
+388                mode=share;
+389        proc gplot data=companies(where=(profits>0));
+390        plot mark_val*profits=1 mark_val*profits=2 mark_val*profits=3 yhat_linlog1*profits=4 yhat_loglin1*profits=5/
+391                                  overlay legend=legend1;
+392        run;
+393        quit;
+NOTE: PROC GPLOT requires ODS GRAPHICS ON. No output generated.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+394
+395        goptions reset=(symbol legend);
+396
+397
+398        /*---/*---/*---/*---/*---/*---*/
+399        /*--- MODELLO LOG-LOG-LINEARE ---*/
+400        /*---/*---/*---/*---/*---/*---*/
+401
+402        title 'mark_val vs. profits: Modello log-log-lineare';
+403        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+404        proc reg data=companies plots(only label)=(diagnostics FitPlot(NOCLI));
+405            LogLogLin: model lnmark=lnprof   / clb spec dwprob;
+406        output out=companies predicted=lnyhat_loglog1;
+407        run;
+408        quit;
+NOTE: The data set WORK.COMPANIES has 64 observations and 24 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+409        ods graphics off;
+NOTE: ODS Graphics is OFF.
+410
+411
+412        /*Determinazione della trasformazione inversa:
+413
+414        ln(y) = beta0 + beta1*ln(x) => y = exp(beta0)*x^beta1
+415        */
+416
+417        data companies;
+418        set companies;
+419        yhat_loglog1 = exp(lnyhat_loglog1);
+420        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+421
+422
+423        proc print data=companies(obs=5);
+424        var mark_val lnmark yhat_linlog1 yhat_loglin1 yhat_loglog1;
+425        id company;
+426        run;
+
+NOTE: There were 5 observations read from the data set WORK.COMPANIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+427
+428
+429        /*RAPPRESENTAZIONE GRAFICA CON PROC GPLOT*/
+430        symbol1 v=circle c=black I=none;
+431        symbol2 v=none c=black I=RL WIDTH=2; /*linear regression*/
+432        symbol3 v=none c=red I=RQ WIDTH=2; /*quadratic regression*/
+433        symbol4 v=none c=cyan I=splines WIDTH=2; /*linear-log model*/
+434        symbol5 v=none c=green I=splines WIDTH=2; /*log-linear model*/
+435        symbol6 v=none c=blue I=splines WIDTH=2; /*log-log-linear model*/
+436
+437
+438        legend1 label=none value=("companies" "Log-log-linear Regr.")
+439                position=(top left inside) frame across=2 offset=(,-1.5)
+440                mode=share;
+441
+442        title 'mark_val vs. profits: Modello log-log-lineare';
+443        proc gplot data=companies(where=(profits>0));
+444        plot mark_val*profits=1 yhat_loglog1*profits=6 / overlay legend=legend1;
+445        run;
+446
+447
+448        legend2 label=none value=("companies" "Linear Regr." "Quadratic Regr." "Linear-Log Regr." "Log-linear Regr."
+449                                   "Log-log-linear Regr.")
+450                position=(top left inside) frame across=2 offset=(,-1.5)
+451                mode=share;
+452
+453        title 'mark_val vs. profits: Modelli lineare, quadratico e con trasformazioni logaritmiche';
+454        proc gplot data=companies(where=(profits>0));
+NOTE: PROC GPLOT requires ODS GRAPHICS ON. No output generated.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+455        plot mark_val*profits=1 mark_val*profits=2 mark_val*profits=3 yhat_linlog1*profits=4 yhat_loglin1*profits=5
+456                                  yhat_loglog1*profits=6 / overlay legend=legend2;
+457        run;
+458
+459
+460        legend3 label=none value=("companies" "Linear Regr." "Quadratic Regr." "Log-linear Regr.")
+461                position=(top left inside) frame across=2 offset=(,-1.5)
+462                mode=share;
+463
+464        title 'mark_val vs. profits: Modelli lineare, quadratico e log-lineare';
+465        title2 "Compagnie con profitti negativi incluse nell'analisi";
+466        proc gplot data=companies;
+NOTE: PROC GPLOT requires ODS GRAPHICS ON. No output generated.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+467        plot mark_val*profits=1 mark_val*profits=2 mark_val*profits=3 yhat_loglin1*profits=5
+468                                   / overlay legend=legend3;
+469        run;
+470        quit;
+NOTE: PROC GPLOT requires ODS GRAPHICS ON. No output generated.
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+471
+472        goptions reset=(symbol legend);
+473
+474        /*Dalle analisi svolte sopra il modello piu' convincente e' il modello di regressione quadratico,
+475          poiche' garantisce il migliore adattamento ai dati. Inoltre, sembra interpretare meglio la situazione
+476          delle compagnie dal profitto negativo.*/
+477
+478        /***************************************************************************************
+479          ESERCIZIO: RIPETERE LE ANALISI CONSIDERANDO GLI ALTRI POSSIBILI MODELLI CHE DESCRIVONO
+480          MARK_VAL CON SALES, EMPLOY E ASSETS.
+481        ****************************************************************************************/

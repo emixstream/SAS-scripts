@@ -1,0 +1,959 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* plain-text listing, no date/page stamps, so the captured output is repeatable */
+4          options nodate nonumber;
+5
+6          /* companies: the 64 rows of 02_Dataset/companies.sas7bdat, written out as a DATA step */
+7          data companies;
+8            infile datalines dsd truncover;
+9            length company $ 30 sector $ 20;
+10           input company $ assets sales mark_val profits cash employ sector $ macrosector dum_terz dum_serv dum_comm dum_fin dum_other;
+11         datalines;
+76         ;
+77         run;
+
+NOTE: The data set WORK.COMPANIES has 64 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         /************************************************************************/
+80         /******************** ANALISI ESPLORATIVE DESCRITTIVE *******************/
+81         /************************************************************************/
+82
+83         /***********  SAS 9.4 **********/
+84
+85         /*
+86         ++ Testo di riferimento per il software SAS: Manuale SAS/STAT:
+87         http://support.sas.com/documentation/onlinedoc/stat/index.html#stat121
+88         http://support.sas.com/documentation/cdl/en/statug/66103/HTML/default/viewer.htm#titlepage.htm
+89         http://support.sas.com/documentation/cdl/en/statug/66103/PDF/default/statug.pdf
+90
+91         ++ Altri manuali sono disponibili alla pagina:
+92         http://support.sas.com/documentation/94/index.html
+93         */
+94
+95
+96         /* DIRECTORY DI LAVORO: */
+97         /*Modificare inserendo il percorso opportuno:*/
+98
+99         /* LIBNAME User 'C:\Users\daniele.riggi\Desktop\Esame Vitta - Statistical Modeling\esercitazioni\1a_Esercitazione - Modello Lineare\SAS\02_Dataset'; run; */
+100
+101        /*APRIRE LA VISUALIZZAZIONE DELL'OUTPUT IN HTML*/
+102
+103        /*
+104        Il dataset 'companies è una Matrice di dati che contiene alcune informazioni riguardanti 64 compagnie che compaiono nella top 500 redatta
+105        da Forbes per lanno 1986. Le variabili presenti nel dataset sono le seguenti:
+106        	assets  = attivo in bilancio (milioni di dollari);
+107        	sales = fatturato relativo alle vendite (milioni di dollari);
+108        	mark_val = valore di mercato della compagnia (milioni di dollari);
+109        	profits = profitto (milioni di dollari);
+110        	cash = flusso di cassa (milioni di dollari);
+111        	employ = numero complessivo di dipendenti (migliaia);
+112        	sector = settore di mercato in cui opera la compagnia: Communication; Energy; Finance; HiTech; Manufacturing; Medical; Retail; Transportation; Other.
+113
+114        1.	Si effettui unanalisi descrittiva e preliminare del dataset e si commentino i risultati
+115        2.	Si studi la correlazione tra le variabili numeriche del dataset e si commentino i risultati
+116        3.	Si producano i seguenti grafici a dispersione si commentino i risultati
+117        	a.	profits vs. cash
+118        	b.	assets vs. profits
+119        	c.	assets vs. employ
+120        4.	Si costruisca il modello di regressione lineare che combina la relazione tra profits(y) e cash(x) e se ne commentino i risultati
+121        5.	Si aggiunga la retta di regressione appena stimata al grafico a dispersione stima a punto 4.a (facoltativo)
+122        6.	Si studi la presenza di eventuali valori estremi presenti nelle variabili profits e assets sia quantitativamente sia graficamente
+123        7.	Si stimino i modelli di regressione che modellizano la relazione tra assets(y) e employ (x)
+124        	a.	Lineare Semplice
+125        	b.	Parabolico (2° Livello)
+126        	c.	Cubico (3° Livello)
+127        	d.	Polinomio di grado 4
+128        	e.	Polinomio di grado 5
+129        Si valuti per questi modelli ladattamento ai dati sia quantitativamente che graficamente.
+130        */
+131
+132
+133        *----------------------------------------------------------------*
+134        /******************* ANALISI ESPLORATIVE DESCRITTIVE *************/
+135        *----------------------------------------------------------------*;
+136
+137          /* Matrice di dati 'companies'*/
+138          /*Caricamento del file esterno: companies.txt come "Tab delimited file"
+139            mediante la procedura: "File => Importa dati", attivabile dal menu*/
+140
+141        /*------------------------------------ COMPANIES ---------------------------------------*
+142        |Matrice di dati che contiene alcune informazioni riguardanti 64 compagnie 		        |
+143        |che compaiono nella top 500 redatta da Forbes per lanno 1986.				            |
+144        |Le variabili presenti nel dataset sono le seguenti:					                |
+145        |assets  = attivo in bilancio (milioni di dollari);					                    |
+146        |sales = fatturato relativo alle vendite (milioni di dollari);			                |
+147        |mark_val = valore di mercato della compagnia (milioni di dollari);			            |
+148        |profits = profitto (milioni di dollari);						                        |
+149        |cash = flusso di cassa (milioni di dollari);						                    |
+150        |employ = numero complessivo di dipendenti (migliaia);					                |
+151        |sector = settore di mercato in cui opera la compagnia: Communication; Energy; Finance; |
+152        |		 HiTech; Manufacturing; Medical; Retail; Transportation; Other.		            |
+153        *---------------------------------------------------------------------------------------*/
+154        proc format;
+155              value macroname
+156                 1='sett. terziario'
+157                 2='sett. servizi'
+158                 3='sett. commercio'
+159                 4='sett. finanza'
+160                 5='altri settori';
+161        run;
+NOTE: Format MACRONAME has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162
+163
+164
+165        title 'Dataset: companies';
+166         data companies;
+167         set companies;
+168         /*assegnazione di etichette alle variabili*/
+169         label assets = "attivo in bilancio"
+170        	   sales = "fatturato"
+171        	   mark_val = "valore di mercato"
+172               profits = "profitto"
+173               cash = "flusso di cassa"
+174               employ = "numero di dipendenti"
+175        	   sector = "settore di mercato"
+176        	  ;
+177         run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+178
+179
+180          proc print data=companies label;
+181          id company;
+182          run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184        /*----------- STATISTICHE DESCRITTIVE -----------*/
+185        /*------ (ANALISI ESPLORATIVA PRELIMINARE) ------*/
+186
+187        /*MEDIE E DEVIAZIONI STANDARD delle variabili quantitative con PROC MEANS*/
+188
+189        /*SINTASSI ESSENZIALE di PROC MEANS*/
+190        /*
+191        PROC MEANS <option(s)> <statistic-keyword(s)>;
+192         VAR variable(s) < / WEIGHT=weight-variable>;
+193         WEIGHT variable;
+194        */
+195
+196        title2 'Medie, deviazioni standard, minimo e massimo valori osservati';
+197        proc means data=companies;
+198        var mark_val assets sales profits cash employ;
+199        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201        /*Osservazione 1: Se non si specifica l'elenco delle variabili quantitative nello statement 'var': */
+202        proc means data=companies;
+203        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204
+205        /*si ottiene lo stesso risultato ottenuto in precedenza, ossia la variabile 'sector' non viene
+206          considerata dall'algoritmo. Questo perche' il formato della variabile è 'Char' ossia 'carattere':*/
+207
+208        proc contents data=companies;
+209        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+210
+211        /*Osservazione 2: Se non si specifica il nome dei dati: */
+212        proc means;
+213        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+214
+215        /*si ottiene ancora una volta lo stesso risultato. In generale, se in una PROC si omette il nome del dataset
+216          SAS automaticamente esegue i comandi specificati nella PROC sull'ultimo dataset utilizzato.*/
+217
+218
+219        /*MATRICE DI CORRELAZIONE (VARIABILI QUANTITATIVE)*/
+220        /*SINTASSI ESSENZIALE di PROC CORR*/
+221        /*
+222        PROC CORR <options> ;
+223        VAR variables ;
+224        WITH variables ;
+225        */
+226
+227        /*Con l'opzione 'drop=' si puo' eliminare la variabile qualitativa*/
+228        /*Matrice con i grafici a dispersione.*/
+229
+230          title2 'Matrice di correlazione';
+231          /*ODS = Output Delivery System, necessario per la creazione dei grafici richiesta all'interno di una PROC */
+232           ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+233           proc corr data=companies(drop=sector) noprob plots=matrix(histogram NVAR=6);
+234           /*n.b.: per costruire la matrice con tutte le variabili si puo' usare
+235            l'opzione: plots=matrix(NVAR=ALL)*/
+236           /*opzione 'noprob': suppresses displaying the probabilities associated with each correlation coefficient. */
+237           run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.60 seconds
+      cpu time            0.59 seconds
+      
+
+238           ods graphics off;
+NOTE: ODS Graphics is OFF.
+239
+240         /*Osservazione: per la stessa ragione di cui sopra, la matrice di correlazione si puo' costruire anche
+241           omettendo 'drop=sector':*/
+242           proc corr data=companies;
+243           run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244
+245         /*APPROFONDIMENTO RIGUARDANTE I GRAFICI A DISPERSIONE*/
+246           /*Dalla matrice dei grafici a dispersione si possono osservare situazioni riguardo alla relazione
+247             fra coppie di variabili. Ad esempio:
+248
+249           - profits vs. cash: i punti tendono a disporsi lungo una retta. In particolare vi e' una intensa relazione lineare
+250                               fra le due variabili (il coefficiente di correlazione lineare e' pari a 0.8556)
+251                               con una dispersione contenuta dei punti intorno a tale retta.
+252                               Inoltre la direzione della relazione e' positiva, nel senso che all'aumentare dei valori
+253                               di cash i valori di profits tendono ad aumentare.
+254                               Infine, non si rileva la presenza di punti isolati, ossia unita' anomale (outlier).
+255           - assets vs. profits: i punti tendono a disporsi secondo una relazione parabolica con concavita' verso l'alto,
+256                                 ad eccezione di un piccolo gruppo di punti corrispondente a valori piu' elevati di assets
+257                                 e intermedi per profits. Inoltre, si possono osservare altre due unita' isolate
+258                                 nella parte sinistra inferiore del grafico, ossia in corrispondenza di valori bassi di profits.
+259           - assets vs. employ: il nucleo maggioritario dei dati tende a disporsi secondo una forma circolare.
+260                                Si notano in particolare alcune unita' anomale in corrispondenza di valori elevati di assets
+261                                e bassi valori di employ, e una unita' anomala in corrispondenza del valore massimo assunto da
+262                                employ.
+263           */
+264
+265        /*-------------------------------------------------*/
+266        /*--- GRAFICO A DISPERSIONE DI PROFITS VS. CASH ---*/
+267        /*-------------------------------------------------*/
+268
+269        title 'Profits vs. Cash';
+270        proc sgplot data=companies;
+271          scatter x=cash y=profits;
+272        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+273
+274        /*con il nome delle compagnie*/
+275        proc sgplot data=companies;
+276          scatter x=cash y=profits / datalabel=company;
+277        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.17 seconds
+      
+
+278
+279        /*con un simbolo e un colore diverso; indicazione del numero di unita', del valore del coefficiente di correlazione
+280          e del p-value del test per la verifica della nullita' del coefficiente di correlazione*/
+281        proc sgplot data=companies;
+282          scatter x=cash y=profits / datalabel=company MARKERATTRS=(symbol=CircleFilled color=red);
+283          inset ("n" = "= 64"
+284                 "(*ESC*){unicode rho}" = "= 0.8556"
+285                 "p-value" = "<.0001")/ border;
+286        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.18 seconds
+      
+
+287
+288        /*RIPRENDI DA QUA DOPO IMPORTAZIONE COMPANIES*/
+289
+290        /*Costruzione della retta di regressione: PROC REG*/
+291        /* Sintassi essenziale di PROC REG:
+292
+293        PROC REG < options > ;
+294        < label: > MODEL dependents=<regressors> < / options > ;
+295        WEIGHT variable ;
+296        PLOT <yvariable*xvariable> <=symbol>
+297              < ...yvariable*xvariable> <=symbol> < / options > ;
+298        */
+299
+300        title 'Modello di regressione lineare semplice: Profits vs. Cash';
+301        proc reg data=companies corr simple;
+302        /* 'corr': per visualizzare la matrice di correlazione;
+303           'simple': per visualizzare gli indici di statistica descrittiva;
+304        */
+305        /* Opzioni dello statement 'MODEL':
+306        	'STB' = per visualizzare in output le stime standardizzate dei parametri;
+307        	'CLB': intervalli di confidenza per i parametri del modello.
+308        */
+309              model  profits=cash /STB CLB;
+310        	  run;
+311
+312
+313        /*Inserimento della retta di regressione nel grafico a dispersione di Profits vs. Cash*/
+314        title 'Profits vs. Cash: Linear Fit Function';
+315        proc sgplot data=companies;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+316          reg x=cash y=profits;
+317        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+318
+319        /*cambiando i parametri grafici:*/
+320        proc sgplot data=companies noautolegend;
+321          reg x=cash y=profits / MARKERATTRS=(symbol=CircleFilled color=red) LINEATTRS=(THICKNESS=.5mm color=black)
+322                                 /*inserimento dell'equazione della retta di regressione stimata con OLS*/
+323                                 CURVELABEL="profits=-7.49748 + 0.55014 cash";
+324        run;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+325
+326        /*Posizionamento dell'equazione al di fuori del grafico*/
+327        proc sgplot data=companies noautolegend;
+328          reg x=cash y=profits / MARKERATTRS=(symbol=CircleFilled color=red) LINEATTRS=(THICKNESS=.5mm color=black)
+329                                 CURVELABEL="profits=-7.49748 + 0.55014 cash" CURVELABELLOC=OUTSIDE;
+330        run;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+331
+332        /*oppure:*/
+333        proc sgplot data=companies noautolegend;
+334          reg x=cash y=profits / MARKERATTRS=(symbol=CircleFilled color=red) LINEATTRS=(THICKNESS=.5mm color=black)
+335                                 CURVELABEL="profits=-7.49748 + 0.55014 cash" CURVELABELPOS=MIN CURVELABELLOC=OUTSIDE;
+336        run;
+NOTE: Listing image output written to ./ods_output/sgplot6.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+337
+338        /*altra possibilita':*/
+339        proc sgplot data=companies noautolegend;
+340          reg x=cash y=profits / MARKERATTRS=(symbol=CircleFilled color=red) LINEATTRS=(THICKNESS=.5mm color=black);
+341          inset "Retta di regressione OLS:" "profits=-7.49748 + 0.55014 cash" "R(*ESC*){sup '2'} = 0.7321"/ border;
+342        run;
+NOTE: Listing image output written to ./ods_output/sgplot7.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+343
+344
+345        /*---------------------------------------------------*/
+346        /*--- GRAFICO A DISPERSIONE DI PROFITS VS. ASSETS ---*/
+347        /*---------------------------------------------------*/
+348
+349        /* 6.	Si studi la presenza di eventuali valori estremi presenti nelle variabili profits e assets sia quantitativamente sia graficamente*/
+350
+351        title 'Assets vs. Profits';
+352        proc sgplot data=companies;
+353          scatter x=profits y=assets / MARKERATTRS=(symbol=SquareFilled color=green);
+354          inset ("n" = "= 64"
+355                 "(*ESC*){unicode rho}" = "= 0.28308"
+356                 "p-value" = "= 0.0234") / border;
+357        run;
+NOTE: Listing image output written to ./ods_output/sgplot8.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+358
+359
+360        /*Nella precedente analisi svolta sulla matrice dei grafici a dispersione si erano gia' notati
+361          due gruppi di outliers, l'uno in corrispondenza di valori elevati di assets, l'altro di valori bassi di profits.
+362          I grafici boxplot costruiti per ciascuna delle due variabili permettono di evidenziare ulteriormente questo aspetto.
+363        */
+364
+365        title 'Boxplot di assets';
+366        proc sgplot data=companies;
+367          vbox assets / datalabel=company;
+368        run;
+NOTE: Listing image output written to ./ods_output/sgplot9.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+369
+370        title 'Boxplot di profits';
+371        proc sgplot data=companies;
+372          vbox profits / datalabel=company;
+373        run;
+NOTE: Listing image output written to ./ods_output/sgplot10.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+374
+375        /*Nel grafico bivariato:*/
+376        title 'Assets vs. Profits - identificazione delle unità anomale';
+377        proc sgplot data=companies;
+378          scatter x=profits y=assets / datalabel=company MARKERATTRS=(symbol=SquareFilled color=blue);
+379          inset ("n" = "= 64"
+380                 "(*ESC*){unicode rho}" = "= 0.28308"
+381                 "p-value" = "= 0.0234") / border;
+382        run;
+NOTE: Listing image output written to ./ods_output/sgplot11.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.18 seconds
+      
+
+383
+384        /*Identificazione dei valori estremi con PROC UNIVARIATE*/
+385        title 'Valori estremi di profits e assets';
+386        ods select BasicMeasures Quantiles ExtremeObs; /*per visualizzare in output solo alcune specifiche tabelle*/
+387        proc univariate data=companies;
+388           var profits assets;
+389           id company;
+390        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+391
+392        /*ESEMPIO DI RICODIFICA DELLE VARIABILI CON IF... THEN...; ELSE...; */
+393        /*Costruzione di due variabili "dummy outlier", una per ciascuna variabile,
+394          rispetto all'identificazione effettuata dal grafico bivariato*/
+395        /*Due procedure alternative che portano agli stessi risultati*/
+396        /*Prima procedura: usando i valori delle variabili*/
+397          title2 'Prima procedura: Var. dummy outlier';
+398           data companies;
+399           set companies;
+400           if profits < -170 then dum_out_prof=1;
+401              else dum_out_prof=0;
+402           if assets > 8900 then dum_out_ass=1;
+403              else dum_out_ass=0;
+404           run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+405        /*
+406        Operatori di confronto: > (maggiore), < (minore), >= (maggiore o uguale),
+407            <= (minore o uguale), = (uguale), ^= (diverso)
+408        */
+409
+410
+411        /*DISTRIBUZIONE DI FREQUENZE delle due variabili dummy con PROC FREQ*/
+412        /*SINTASSI ESSENZIALE di PROC FREQ*/
+413        /*
+414        PROC FREQ <options> ;
+415        TABLES requests </ options> ;
+416        */
+417           title3 'Distribuzioni di frequenze';
+418           proc freq data=companies;
+419           tables dum_out_prof dum_out_ass;
+420           run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+421
+422         /*Seconda procedura: usando il nome delle compagnie individuate*/
+423          title2 'Seconda procedura: Var. dummy outlier';
+424           data companies;
+425           set companies;
+426           if company='TWA' | company='IU International' then dum_out_prof2=1;
+427              else dum_out_prof2=0;
+428           if company='Norstar Bancorp' | company='Sovran Financial' | company='Textron' | company='Southeast Banking' |
+429              company='National City' then dum_out_ass2=1;
+430              else dum_out_ass2=0;
+431           run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+432          /*Operatori logici: | (OR logico), & (AND logico), ^ (NOT logico)*/
+433
+434           title3 'Distribuzioni di frequenze';
+435           proc freq data=companies;
+436           tables dum_out_prof2 dum_out_ass2;
+437           run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+438
+439          /*Per eliminare i sottotitoli*/
+440           title2;
+441           title3;
+442
+443         /*Costruzione della variabile complessiva 'outlier'*/
+444          title2 'Variabile var_outlier';
+445           data companies;
+446           set companies;
+447           var_outlier = dum_out_prof + dum_out_ass;
+448           run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+449
+450           proc freq data=companies;
+451           tables var_outlier;
+452           run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+453
+454           /*Stampa in output del report con i valori degli outliers*/
+455           /*Statement: where*/
+456           proc print data=companies(where=(var_outlier^=0));
+457           var profits assets var_outlier;
+458           id company;
+459           run;
+
+NOTE: There were 7 observations read from the data set WORK.COMPANIES.
+      WHERE var_outlier not = 0;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+460           title2;
+461
+462        /*Identificazione nel grafico a dispersione delle 7 unita' anomale:*/
+463        title 'Assets vs. Profits - identificazione delle unità anomale';
+464        proc sgplot data=companies;
+465          scatter x=profits y=assets / group=var_outlier MARKERATTRS=(symbol=SquareFilled);
+466          inset ("n" = "= 64"
+467                 "(*ESC*){unicode rho}" = "= 0.28308"
+468                 "p-value" = "= 0.0234") / border;
+469        run;
+NOTE: Listing image output written to ./ods_output/sgplot12.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+470
+471
+472
+473        title 'Modello di regressione lineare semplice: Assets vs. Profits';
+474        proc reg data=companies corr simple;
+475              model assets=profits /STB CLB;
+476        	  run;
+477        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+478
+479        proc reg data=companies ;
+480              model assets=profits;
+481        	  run;
+482        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+483
+484        /*L'indice R2 del modello e' prossimo a zero. Si considera il modello parabolico:
+485
+486        	  assets= beta0 + beta1*profits + beta2*profits^2 + epsilon
+487
+488          Si tratta di un polinomio di regressione di grado 2.
+489          Il modello e' comunque lineare nei parametri.
+490        */
+491
+492        /*Costruzione della variabile profits^2*/
+493        data companies;
+494        set companies;
+495        label profits2 = 'profitto al quadrato';
+496        profits2 = profits**2;
+497        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+498        /*Operazioni matematiche: + (addizione), - (sottrazione), * (moltiplicazione), / (divisione),
+499          ** (elevamento a potenza)*/
+500
+501
+502        title 'Polinomio di regressione di grado 2: Assets vs. Profits';
+503        proc reg data=companies corr simple;
+504        model assets=profits profits2 / CLB;
+505        run;
+506        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+507
+508
+509        /*Inserimento della retta e della parabola di regressione nel grafico a dispersione di Assets vs. Profits*/
+510        title 'Assets vs. Profits: Linear & Quadratic Fit Function';
+511        proc sgplot data=companies;
+512        /*Polinomio di grado 1 (retta di regressione)*/
+513          reg x=profits y=assets / LINEATTRS=(THICKNESS=.75mm color=black);
+514        /*Polinomio di grado 2 (parabola di regressione)*/
+515          reg x=profits y=assets / DEGREE=2 MARKERATTRS=(symbol=SquareFilled color=blue) LINEATTRS=(THICKNESS=.75mm color=red);
+516        run;
+NOTE: Listing image output written to ./ods_output/sgplot13.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+517
+518        /*Inserimento della legenda:*/
+519        title 'Assets vs. Profits: Linear & Quadratic Fit Function';
+520        proc sgplot data=companies;
+521        /*Polinomio di grado 1 (retta di regressione)*/
+522          reg x=profits y=assets / LINEATTRS=(THICKNESS=.75mm color=black) name="lin" legendlabel="Linear Regression";
+523        /*Polinomio di grado 2 (parabola di regressione)*/
+524          reg x=profits y=assets / DEGREE=2 MARKERATTRS=(symbol=SquareFilled color=blue) LINEATTRS=(THICKNESS=.75mm color=red)
+525                name="quadr" legendlabel="Quadratic Regression";
+526          keylegend "lin" "quadr";
+527        run;
+NOTE: Listing image output written to ./ods_output/sgplot14.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+528
+529        /*VALUTAZIONE DELL'IMPATTO DELLE UNITA' ANOMALE*/
+530        /*Eliminazione delle 7 unita' anomale dal dataset*/
+531        data companies_rid; /*nuovo dataset, ridotto poiche' non conterra' i 7 outliers*/
+532        set companies;
+533        if var_outlier=1 then delete;
+534        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES_RID has 57 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+535
+536        /*Ricostruzione dei due modelli di regressione*/
+537        title 'Polinomi di regressione senza outliers: Assets vs. Profits';
+538        proc reg data=companies_rid corr simple;
+539            Linear:  model assets=profits / CLB;
+540            Quadratic:  model assets=profits profits2 / CLB;
+541        	run;
+542        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+543
+544        proc sgplot data=companies_rid;
+545          reg x=profits y=assets / LINEATTRS=(THICKNESS=.75mm color=black) name="lin" legendlabel="Linear Regression";
+546          reg x=profits y=assets / DEGREE=2 MARKERATTRS=(symbol=SquareFilled color=blue) LINEATTRS=(THICKNESS=.75mm color=red)
+547                name="quadr" legendlabel="Quadratic Regression";
+548          keylegend "lin" "quadr";
+549        run;
+NOTE: Listing image output written to ./ods_output/sgplot15.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+550
+551
+552        /*--------------------------------------------------*/
+553        /*--- GRAFICO A DISPERSIONE DI ASSETS VS. EMPLOY ---*/
+554        /*--------------------------------------------------*/
+555
+556        /*7.	Si stimino i modelli di regressione che modellizano la relazione tra assets(y) e employ (x)*/;
+557
+558        title 'Assets vs. Employ';
+559        proc sgplot data=companies;
+560          scatter x=employ y=assets / MARKERATTRS=(symbol=DiamondFilled color=gray60);
+561          inset ("n" = "= 64"
+562                 "(*ESC*){unicode rho}" = "= 0.11052"
+563                 "p-value" = "= 0.3846") / border;
+564        run;
+NOTE: Listing image output written to ./ods_output/sgplot16.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+565
+566        /*Costruzione delle variabili employ^2, employ^3, employ^4, employ^5*/
+567        data companies;
+568        set companies;
+569        employ2 = employ**2;
+570        employ3 = employ**3;
+571        employ4 = employ**4;
+572        employ5 = employ**5;
+573        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+574
+575        title 'Polinomi di regressione fino al 5° grado: Assets vs. Employ';
+576        proc reg data=companies corr simple;
+577            Linear:     model assets=employ / CLB;
+578            Quadratic:  model assets=employ employ2 / CLB;
+579        	Cubic:      model assets=employ employ2 employ3 / CLB;
+580            Quartic:    model assets=employ employ2 employ3 employ4 / CLB;
+581            Quintic:    model assets=employ employ2 employ3 employ4 employ5 / CLB;
+582        	run;
+583        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+584
+585        /*Adattamento di vari polinomi di regressione*/
+586        proc sgplot data=companies;
+587          reg x=employ y=assets / LINEATTRS=(THICKNESS=.75mm color=black) name="lin" legendlabel="Linear Regression";
+588          reg x=employ y=assets / DEGREE=2 LINEATTRS=(THICKNESS=.75mm color=red)
+589                name="quadr" legendlabel="Quadratic Regression";
+590          reg x=employ y=assets / DEGREE=3 LINEATTRS=(THICKNESS=.75mm color=darkgreen)
+591                name="cub" legendlabel="Cubic Regression";
+592          reg x=employ y=assets / DEGREE=4 LINEATTRS=(THICKNESS=.75mm color=blue)
+593                name="quart" legendlabel="Quartic Regression";
+594          reg x=employ y=assets / DEGREE=5 MARKERATTRS=(symbol=DiamondFilled color=gray60)
+595                LINEATTRS=(THICKNESS=.75mm color=cyan)
+596                name="quint" legendlabel="Quintic Regression";
+597          keylegend "lin" "quadr" "cub" "quart" "quint";
+598        run;
+NOTE: Listing image output written to ./ods_output/sgplot17.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+599        title;
+600
+601        /*Tutti i polinomi di regressione considerati hanno un basso adattamento ai dati.*/
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618        /*--------------------------------------------------------------*/
+619        /*-------- VARIABILE QUALITATIVA (O CATEGORIALE) "sector" ------*/
+620        /*--------------------------------------------------------------*/
+621
+622        /*DISTRIBUZIONE DI FREQUENZE CON PROC FREQ*/
+623           title "Variabile categoriale 'sector'";
+624           title2 'Distribuzione di frequenze e bar chart';
+625           ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+626           proc freq data=companies;
+627           tables sector / nocum plots=freqplot;
+628           /*NOCUM: Suppresses display of cumulative frequencies and percentages */
+629           run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+630           ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+631
+632           /*Per costruire il bar chart con le frequenze percentuali:*/
+633           /*Opzione SCALE=FREQ | LOG | PERCENT | SQRT
+634             specifies the scale of the frequencies to display. The SCALE= plot-option applies
+635             to the frequency plot (FREQPLOT) and the cumulative frequency plot (CUMFREQPLOT).
+636             The default is SCALE=FREQ, which displays unscaled frequencies.
+637             SCALE=LOG displays log (base 10) frequencies. SCALE=PERCENT displays percentages (relative frequencies).
+638             SCALE=SQRT displays square roots of the frequencies, which produces a plot known as a rootogram.
+639           */
+640
+641           ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+642           proc freq data=companies;
+643           tables sector / nocum plots=freqplot(scale=percent);
+644           run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+645           ods graphics off;
+NOTE: ODS Graphics is OFF.
+646
+647
+648         /*ESEMPIO DI RICODIFICA DELLE VARIABILI*/
+649         /*Costruzione di variabili dummy (o variabili indicatrici) per insiemi di settori*/
+650           /*I settori vengono dunque aggregati in macro-settori poiche' alcuni di essi hanno
+651             associate frequenze molto basse*/
+652          title2 'Variabili dummy di sector';
+653           data companies;
+654           set companies;
+655           /*macro-settore del terziario*/
+656           if sector='Communication' | sector='HiTech' then dum_terz=1;
+657              else dum_terz=0;
+658           /*macro-settore dei servizi*/
+659           if sector='Energy' | sector='Transportation' then dum_serv=1;
+660              else dum_serv=0;
+661           /*macro-settore del commercio*/
+662           if sector='Manufacturing' | sector='Retail' then dum_comm=1;
+663              else dum_comm=0;
+664           /*settore finanziario*/
+665           if sector='Finance' then dum_fin=1;
+666              else dum_fin=0;
+667           /*macro-settore medico e altri settori*/
+668           if sector='Medical' | sector='Other' then dum_other=1;
+669              else dum_other=0;
+670           run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+671          /*Operatori logici: | (OR logico), & (AND logico), ^ (NOT logico)*/
+672
+673          /*Assegnazione delle label alle variabili dummy*/
+674           data companies;
+675           set companies;
+676            label dum_terz = 'sett. terziario'
+677        	   dum_serv = 'sett. servizi'
+678        	   dum_comm = 'sett. commercio'
+679               dum_fin = 'sett. finanziario'
+680               dum_other = 'altri settori'
+681        	  ;
+682           run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: The data set WORK.COMPANIES has 64 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+683
+684
+685        proc print data=companies label;
+686        var dum_terz dum_serv dum_comm dum_other dum_fin;
+687        id company;
+688        run;
+
+NOTE: There were 64 observations read from the data set WORK.COMPANIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711

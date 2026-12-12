@@ -1,0 +1,162 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* plain-text listing, no date/page stamps, so the captured output is repeatable */
+4          options nodate nonumber;
+5
+6
+7          /*********************************************************************/
+8          /*************************** MODELLO SURE ****************************/
+9          /*********************************************************************/
+10
+11
+12         /***********  SAS 9.4 **********/
+13
+14         /*
+15         ++ Testo di riferimento per il software SAS: Manuale SAS/STAT:
+16         http://support.sas.com/documentation/onlinedoc/stat/index.html#stat121
+17         http://support.sas.com/documentation/cdl/en/statug/66103/HTML/default/viewer.htm#titlepage.htm
+18         http://support.sas.com/documentation/cdl/en/statug/66103/PDF/default/statug.pdf
+19
+20         ++ Altri manuali sono disponibili alla pagina:
+21         http://support.sas.com/documentation/94/index.html
+22         */
+23
+24
+25         /* DIRECTORY DI LAVORO: */
+26         /*Modificare inserendo il percorso opportuno:*/
+27
+28         /* LIBNAME User 'C:\Users\daniele.riggi\Desktop\Corso Bicocca Vittadini\07_Esercitazioni Vitta\3a_Esercitazione\SAS - Modelli Sure'; run; */
+29
+30
+31         /*APRIRE LA VISUALIZZAZIONE DELL'OUTPUT IN HTML*/
+32
+33
+34         /*********************************************************
+35         * MODELLO SURE (Seemingly Unrelated Regression Equations) *
+36         *********************************************************/
+37
+38         /* Procedura di SAS: PROC SYSLIN
+39
+40         Sintassi essenziale:
+41
+42         PROC SYSLIN options ;
+43         MODEL response = regressors / options ;
+44         OUTPUT PREDICTED= variable RESIDUAL= variable ;
+45         STEST equations ;
+46         TEST equations ;
+47         */
+48
+49         /*ESEMPIO 1: dall'help on-line di SAS*/
+50
+51            *---------Zellner's Seemingly Unrelated Technique------------*
+52            | A. Zellner, "An Efficient Method of Estimating Seemingly   |
+53            | Unrelated Regressions and Tests for Aggregation Bias,"     |
+54            | JASA 57(1962) pp.348-364                                   |
+55            |                                                            |
+56            | J.C.G. Boot, "Investment Demand: an Empirical Contribution |
+57            | to the Aggregation Problem," IER 1(1960) pp.3-30.          |
+58            |                                                            |
+59            | Y. Grunfeld, "The Determinants of Corporate Investment,"   |
+60            | Unpublished thesis, Chicago, 1958                          |
+61            *------------------------------------------------------------*;
+62
+63         /* Questa applicazione si trova nel lavoro di Zellner (1962).
+64            Il modello economico di riferimento, sviluppato da Grunfeld,
+65            riguarda la domanda di investimenti:
+66            la domanda corrente di investimenti lordi di un'azienda e' funzione
+67            (lineare) del suo capitale sociale all'inizio dell'anno e del valore
+68            delle azioni in circolazione all'inizio dell'anno.
+69         */
+70
+71         /* DESCRIZIONE DEI DATI 'GRUNFELD':
+72         Serie storica (1935 - 1954) relativa a due societa': General Electric e Westinghouse.
+73         Variabili considerate per entrambe le societa':
+74         i = current gross investment (investimento lordo corrente, ossia al tempo t);
+75         c = beginning-of-year capital stock (capitale all'inizio dell'anno, o anche al tempo t-1);
+76         f = value of outstanding shares at the beginning of the year
+77            (valore delle azioni all'inizio dell'anno, o anche al tempo t-1).
+78
+79         Per ciascuna societa' la domanda di investimenti lordi e' rappresentata dall'equazione:
+80         i(t) = beta0 + beta1*c(t-1) + beta2*f(t-1) + u(t),     t=1,...., T .
+81         */
+82
+83            data grunfeld;
+84            /*The prefix GE stands for General Electric and WH stands for Westinghouse */
+85               input year ge_i ge_f ge_c wh_i wh_f wh_c;
+86               label ge_i = 'Gross Investment, GE'
+87                     ge_c = 'Capital Stock Lagged, GE'
+88                     ge_f = 'Value of Outstanding Shares Lagged, GE'
+89                     wh_i = 'Gross Investment, WH'
+90                     wh_c = 'Capital Stock Lagged, WH'
+91                     wh_f = 'Value of Outstanding Shares Lagged, WH';
+92               datalines;
+113           ;
+114        run;
+
+NOTE: The data set WORK.GRUNFELD has 20 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116          title 'Grunfeld data';
+117          proc print data=grunfeld(obs=5) label;
+118          id year;
+119          run;
+
+NOTE: There were 5 observations read from the data set WORK.GRUNFELD.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121         proc corr data=grunfeld(drop=year) noprob;
+122         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124         /*NOTA: la procedura SYSLIN consente di applicare vari metodi di stima,
+125         fra i quali anche il metodo dei minimi quadrati ordinari (OLS),
+126         che rappresenta il metodo di stima di default.
+127         */
+128
+129         /*Stima dei parametri dei due modelli con il metodo OLS (un'equazione alla volta)*/
+130
+131         title 'OLS estimation';
+132         proc syslin data=grunfeld simple out=OLSgrun_resid;
+133         /*Nello statment di PROC SYSLIN e' possibile specificare fra le opzioni:
+134          'out=': per salvare in un file esterno i valori previsti e i residui di regressione
+135          (questa opzione richede che successivamente venga specificato lo statement 'output',
+136          ripetuto tante volte quante sono le equazioni, mediante il quale viene dato un nome
+137          alle colonne che riportano i residui e i valori previsti);
+138          'sur', 'ols': sono fra i possibili metodi di stima supportati da PROC SYSLIN.
+139                        Se non si specifica nulla, il metodo di stima considerato e' 'ols':
+140          'simple': per visualizzare le principali statistiche descrittive per le variabili dipendenti;
+141          */
+142          /**** EQUAZIONE PER GE ****/
+143              ge:      model ge_i = ge_f ge_c /stb dw ;
+144        	  		   output predicted= OLSge_pred residual=OLSge_res;
+145          /**** EQUAZIONE PER WH ****/
+146              westing: model wh_i = wh_f wh_c /stb dw ;
+147          	  		   output predicted= OLSwes_pred residual=OLSwes_res;
+148         /* Statement 'model': per specificare le M equazioni dei modelli di regressione.
+149        	  Uso: <label>: MODEL var. dip. = regressori / opzioni;
+150        	Fra le possibili opzioni:
+151        	  'dw': per visualizzare la statistica di Durbin-Watson e i coefficienti di autocorrelazione
+152        	        fra i residui. Conviene usare questa opzione nel caso di serie storiche;
+153        	  'noint': per sopprimere l'intercetta dal modello;
+154        	  'stb': per produrre i coefficienti di regressione standardizzati.
+155         */
+156           run;
+NOTE: The data set WORK.OLSGRUN_RESID has 20 observations and 11 variables.
+NOTE: PROCEDURE SYSLIN used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
